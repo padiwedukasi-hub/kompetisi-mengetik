@@ -301,7 +301,7 @@
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">Siap mengetik?</h1>
         <p class="mt-2 text-base sm:text-lg font-semibold italic text-telkom-700 dark:text-telkom-500">It’s not just a Class Meeting</p>
         <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          Lengkapi identitas peserta dan masukkan <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Token Kloter</strong> yang diumumkan panitia untuk memulai 3 ronde tantangan mengetik. Jeda antar ronde dibatasi waktu: tekan Mulai untuk langsung lanjut, atau ronde berikutnya otomatis dimulai saat jeda habis.
+          Lengkapi identitas peserta dan masukkan <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Token Paket</strong> yang diumumkan panitia untuk memulai 3 ronde tantangan mengetik. Jeda antar ronde dibatasi waktu: tekan Mulai untuk langsung lanjut, atau ronde berikutnya otomatis dimulai saat jeda habis.
         </p>
       </div>
 
@@ -376,25 +376,18 @@
               </select>
             </div>
 
-            <!-- Token Kloter -->
+            <!-- Token Paket -->
             <div>
               <label for="input-token" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-                Token Kloter / Sesi
+                Token Paket
               </label>
               <input
                 id="input-token"
                 type="text"
                 required
-                placeholder="KLOTER-01"
                 class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-sm font-mono uppercase text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-telkom-600/30 focus:border-telkom-600 transition"
               />
             </div>
-          </div>
-
-          <!-- Helper Quick Token Pills (dibangun dari bank soal) -->
-          <div id="token-helper" class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 text-xs">
-            <span class="text-zinc-500 dark:text-zinc-400">Token paket soal tersedia:</span>
-            <div id="token-pill-list" class="flex flex-wrap items-center gap-1.5 font-mono"></div>
           </div>
 
           <!-- Mode Durasi Selector (Official 3x3m vs Demo Simulation) -->
@@ -443,7 +436,7 @@
           <!-- Info mode anti-cheat -->
           <div id="anticheat-note" class="flex items-start gap-3 px-3.5 py-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
             <svg class="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-            <div><strong class="font-bold">Mode anti-cheat aktif.</strong> Lomba berjalan dalam <strong>layar penuh</strong>. Keluar dari layar penuh akan membunyikan <strong>alarm</strong>. Pintasan <span class="font-mono">Ctrl+U</span>, <span class="font-mono">F12</span>, <span class="font-mono">Ctrl+S</span>, dan klik kanan dinonaktifkan; setiap percobaan, pindah tab, dan keluar layar penuh <strong>tercatat</strong> pada hasil. Gunakan Chrome, Edge, atau Firefox di laptop/PC.</div>
+            <div><strong class="font-bold">Mode anti-cheat aktif.</strong> Lomba berjalan dalam <strong>layar penuh</strong>. Keluar dari layar penuh akan membunyikan <strong>alarm</strong>. Pintasan <span class="font-mono">Ctrl+U</span>, <span class="font-mono">F12</span>, <span class="font-mono">Ctrl+S</span>, dan klik kanan dinonaktifkan; setiap percobaan (termasuk yang dilakukan sejak halaman ini dibuka), pindah tab, dan keluar layar penuh <strong>tercatat</strong> pada hasil. Gunakan Chrome, Edge, atau Firefox di laptop/PC.</div>
           </div>
 
           <!-- Error notice -->
@@ -478,7 +471,7 @@
           <div>
             <div class="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100" id="arena-participant-name">Nama Peserta</div>
             <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">
-              <span id="arena-participant-class">X PPLG 1</span> · Token: <span id="arena-token-label" class="text-zinc-700 dark:text-zinc-300 font-semibold">KLOTER-01</span>
+              <span id="arena-participant-class">X PPLG 1</span> · Token: <span id="arena-token-label" class="text-zinc-700 dark:text-zinc-300 font-semibold">-</span>
             </div>
           </div>
         </div>
@@ -700,7 +693,7 @@
                 <span id="res-class" class="font-mono font-semibold text-zinc-800 dark:text-zinc-200">-</span>
               </div>
               <div class="flex justify-between items-center text-sm">
-                <span class="text-zinc-500 dark:text-zinc-400">Token Sesi</span>
+                <span class="text-zinc-500 dark:text-zinc-400">Token Paket</span>
                 <span id="res-token" class="font-mono font-semibold text-telkom-600">-</span>
               </div>
             </div>
@@ -885,6 +878,11 @@
         </div>
       </div>
 
+      <div class="adm-card space-y-2">
+        <div class="adm-lbl" style="margin:0">Token paket soal tersedia (klik untuk menyalin)</div>
+        <div id="token-pill-list" class="flex flex-wrap items-center gap-1.5 font-mono"></div>
+      </div>
+
       <div id="tab-rank" class="admin-pane space-y-4">
         <div id="adm-kpis" class="st-kpis"></div>
         <div class="adm-card space-y-3">
@@ -951,7 +949,7 @@
           </div>
           <div class="grid gap-2 text-sm text-zinc-700 dark:text-zinc-200">
             <label class="flex items-center gap-2"><input id="set-fullscreen" type="checkbox" class="accent-rose-600" /> Wajib layar penuh + alarm (matikan hanya untuk uji coba)</label>
-            <label class="flex items-center gap-2"><input id="set-showTokens" type="checkbox" class="accent-rose-600" /> Tampilkan tombol token di lobi (matikan saat lomba agar token rahasia)</label>
+            <label class="flex items-center gap-2"><input id="set-sessions" type="checkbox" class="accent-rose-600" /> Bagi tiap ronde menjadi 3 sesi dengan jeda singkat (waktu jeda tidak dihitung)</label>
             <label class="flex items-center gap-2"><input id="set-resumeDeduct" type="checkbox" class="accent-rose-600" /> Waktu ronde tetap berjalan saat halaman ditutup/refresh (matikan untuk memberi ganti waktu saat gangguan teknis)</label>
             <label class="flex items-center gap-2"><input id="set-countdown" type="checkbox" class="accent-rose-600" /> Hitung mundur 3-2-1-GO sebelum tiap ronde</label>
             <label class="flex items-center gap-2"><input id="set-autoSave" type="checkbox" class="accent-rose-600" /> Simpan hasil otomatis di perangkat ini</label>
@@ -959,6 +957,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="adm-lbl">Lawan balapan (ghost)</label><select id="set-ghostMode" class="adm-in"><option value="off">Nonaktif (tanpa lintasan)</option><option value="target">Target WPM tetap</option><option value="prev">Kecepatan ronde sebelumnya</option></select></div>
             <div><label class="adm-lbl">Target WPM ghost</label><input id="set-ghostWpm" type="number" class="adm-in" /></div>
+            <div><label class="adm-lbl">Jeda antar sesi (detik)</label><input id="set-sessionRest" type="number" class="adm-in" /></div>
             <div class="sm:col-span-2"><label class="adm-lbl">Ambang WPM rank: Warrior, Elite, Master, Grandmaster, Epic, Legend (6 angka naik)</label><input id="set-ranks" class="adm-in" /></div>
           </div>
           <button id="set-save" type="button" class="adm-btn pri">Simpan Pengaturan</button>
@@ -1004,8 +1003,8 @@
          tanda kutip, tanda kurung, dan ritme kalimat.
       ---------------------------------------------------------- */
       const QUESTION_SETS = {
-        'KLOTER-01': {
-          label: 'KLOTER-01 (Penyisihan Sesi 1)',
+        'PAKET-01': {
+          label: 'PAKET-01 (Penyisihan Sesi 1)',
           rounds: [
             {
               roundNumber: 1,
@@ -1046,8 +1045,8 @@
           ]
         },
 
-        'KLOTER-02': {
-          label: 'KLOTER-02 (Penyisihan Sesi 2)',
+        'PAKET-02': {
+          label: 'PAKET-02 (Penyisihan Sesi 2)',
           rounds: [
             {
               roundNumber: 1,
@@ -1091,8 +1090,8 @@
           ]
         },
 
-        'KLOTER-03': {
-          label: 'KLOTER-03 (Penyisihan Sesi 3)',
+        'PAKET-03': {
+          label: 'PAKET-03 (Penyisihan Sesi 3)',
           rounds: [
             {
               roundNumber: 1,
@@ -1190,7 +1189,7 @@
         participantName: '',
         participantClass: '',
         token: '',
-        questionSetKey: 'KLOTER-01',
+        questionSetKey: 'PAKET-01',
         mode: 'official', // 'official' (180s + 30s) or 'simulation' (15s + 5s)
         roundDurationSec: 180,
 
@@ -1575,10 +1574,17 @@
         });
       });
 
+      // Percobaan view source / DevTools / simpan halaman yang dilakukan sejak halaman dibuka (di lobi, sebelum lomba dimulai)
+      const PRE_VS_KEY = 'stematel_pre_vs';
+      let preVs = 0;
+      try { preVs = Number(sessionStorage.getItem(PRE_VS_KEY)) || 0; } catch (e) { /* abaikan */ }
+
       function startGuard() {
         state.guardActive = true;
         state.fsExitCount = 0;
-        state.vsCount = 0;
+        state.vsCount = preVs; // percobaan sebelum lomba ikut tercatat
+        preVs = 0;
+        try { sessionStorage.removeItem(PRE_VS_KEY); } catch (e) { /* abaikan */ }
         fsLocked = false;
         fsGuard.classList.remove('on');
         stopAlarm();
@@ -1600,7 +1606,9 @@
 
       // Pintasan view source / DevTools / simpan halaman: diblokir & dicatat
       window.addEventListener('keydown', (e) => {
-        if (!state.guardActive) return;
+        // Aktif sejak halaman dibuka: di lobi (belum mulai) juga dicatat; layar admin dikecualikan
+        const inLobby = !state.guardActive && !dom.viewLobby.classList.contains('hidden') && !adminOk;
+        if (!state.guardActive && !inLobby) return;
         const mod = e.ctrlKey || e.metaKey;
         const c = e.code;
         let hit = null;
@@ -1612,6 +1620,12 @@
         e.preventDefault();
         e.stopPropagation();
         if (e.repeat) return;
+        if (inLobby) {
+          preVs += 1;
+          try { sessionStorage.setItem(PRE_VS_KEY, String(preVs)); } catch (err) { /* abaikan */ }
+          showToast(`Terdeteksi: ${hit}. Percobaan ini dicatat (${preVs}x) dan akan tercantum pada hasil Anda.`);
+          return;
+        }
         state.vsCount += 1;
         refreshIntegrity();
         saveActiveSessionLock();
@@ -1620,9 +1634,10 @@
 
       // Klik kanan (menu "View page source" / "Inspect") dinonaktifkan selama lomba
       document.addEventListener('contextmenu', (e) => {
-        if (!state.guardActive) return;
+        const inLobby = !state.guardActive && !dom.viewLobby.classList.contains('hidden') && !adminOk;
+        if (!state.guardActive && !inLobby) return;
         e.preventDefault();
-        showToast('Klik kanan dinonaktifkan selama perlombaan.');
+        showToast('Klik kanan dinonaktifkan.');
       });
 
       // Detect mid-contest browser refresh
@@ -1685,7 +1700,7 @@
           return;
         }
         if (!rawToken) {
-          dom.lobbyError.textContent = 'Masukkan Token Kloter yang diberikan oleh panitia.';
+          dom.lobbyError.textContent = 'Masukkan Token Paket yang diberikan oleh panitia.';
           dom.lobbyError.classList.remove('hidden');
           return;
         }
@@ -1694,7 +1709,7 @@
 
         const begin = () => {
         // Map token to question bank (fallback to deterministic rotation if custom token entered)
-        let resolvedKey = 'KLOTER-01';
+        let resolvedKey = 'PAKET-01';
         if (QUESTION_SETS[rawToken]) {
           resolvedKey = rawToken;
         } else {
@@ -1801,14 +1816,15 @@
         const offsetLeft = targetSpan.offsetLeft;
         const offsetTop = targetSpan.offsetTop;
         const charHeight = targetSpan.offsetHeight || 28;
+        const pitch = parseFloat(getComputedStyle(dom.textStream).lineHeight) || charHeight * 1.4;
+
+        // Gulir per baris penuh agar baris aktif selalu di baris ke-2; kursor dihitung
+        // dengan pergeseran yang sama supaya selalu sejajar dengan huruf aktif.
+        const scrollShift = Math.max(0, Math.floor(offsetTop / pitch) - 1) * pitch;
+        dom.textStream.style.transform = `translate3d(0, -${scrollShift}px, 0)`;
 
         dom.smoothCaret.style.height = `${Math.round(charHeight * 0.78)}px`;
-        dom.smoothCaret.style.transform = `translate3d(${offsetLeft}px, ${offsetTop + Math.round(charHeight * 0.11)}px, 0)`;
-
-        // Smooth vertical scroll keeping current typing line comfortably on line 1 or 2
-        const lineHeight = charHeight;
-        const scrollShift = offsetTop > lineHeight ? offsetTop - lineHeight : 0;
-        dom.textStream.style.transform = `translate3d(0, -${scrollShift}px, 0)`;
+        dom.smoothCaret.style.transform = `translate3d(${offsetLeft}px, ${offsetTop - scrollShift + Math.round(charHeight * 0.11)}px, 0)`;
       }
 
       function charCategory(ch) {
@@ -1865,11 +1881,12 @@
 
         state.roundTimerRemaining = state.roundDurationSec;
         state.roundStartedTyping = false;
+        state.roundStartedAt = null;
         state.targetText = '';
         state.typedText = '';
         state.paragraphPool = roundSpec.paragraphs;
         state.paragraphCursor = 0;
-        state.cur = { samples: [{ e: 0, c: 0, t: 0 }], cat: {}, chars: {}, keys: 0, errs: 0, prevLen: 0 };
+        state.cur = { samples: [{ e: 0, c: 0, t: 0 }], cat: {}, chars: {}, keys: 0, errs: 0, prevLen: 0, sessions: [], sessIdx: 0, sessC: 0, sessE: 0 };
         state.isArenaActive = true;
         saveActiveSessionLock();
 
@@ -1912,12 +1929,16 @@
         if (state.cdActive) { state.cdAuto = true; return; }
         if (state.roundStartedTyping) return;
         state.roundStartedTyping = true;
+        if (!state.roundStartedAt) state.roundStartedAt = Date.now();
         fxStartBar();
         dom.body.classList.add('is-typing');
         dom.smoothCaret.classList.add('typing-active');
         dom.typingInstruction.textContent = 'Ronde sedang berjalan — fokus pada kecepatan & ketepatan karakter!';
 
-        state.roundTimerInterval = setInterval(() => {
+        state.roundTimerInterval = setInterval(roundTick, 1000);
+      }
+
+      function roundTick() {
           state.roundTimerRemaining -= 1;
           dom.hudTimer.textContent = formatMMSS(state.roundTimerRemaining);
           fxTick();
@@ -1929,14 +1950,16 @@
 
           if (state.roundTimerRemaining <= 0) {
             finishCurrentRound();
+          } else if (sessionDue()) {
+            startSessionRest();
           }
-        }, 1000);
       }
 
       // Handle typing input changes
       dom.hiddenInput.addEventListener('input', () => {
         if (!state.isArenaActive) return;
         if (state.cdActive) { dom.hiddenInput.value = ''; return; }
+        if (state.resting) { dom.hiddenInput.value = state.typedText; return; }
         // Di luar layar penuh: pengetikan dikunci, isi dikembalikan
         if (fsLocked) { dom.hiddenInput.value = state.typedText; return; }
 
@@ -2055,11 +2078,14 @@
           correctChars: finalMetrics.correct,
           incorrectChars: finalMetrics.incorrect,
           totalTyped: finalMetrics.typedLen,
+          startedAt: state.roundStartedAt || (Date.now() - state.roundDurationSec * 1000),
+          endedAt: Date.now(),
           samples: state.cur.samples,
           cat: state.cur.cat,
           chars: state.cur.chars,
           keys: state.cur.keys,
-          keyErrors: state.cur.errs
+          keyErrors: state.cur.errs,
+          sessions: sessFinalize()
         });
 
         // Ronde 1 & 2 selesai -> layar jeda; ronde berikutnya dimulai manual
@@ -2171,7 +2197,7 @@
           `Tanggal       : ${summary.dateStr}`,
           `Nama Peserta  : ${state.participantName}`,
           `Kelas         : ${state.participantClass}`,
-          `Token Sesi    : ${state.token}`,
+          `Token Paket   : ${state.token}`,
           `----------------------------------------`,
           `Waktu Pengerjaan:`,
           `• Jam Mulai   : ${summary.startTimeStr}`,
@@ -2311,6 +2337,14 @@
           tip.textContent = `Ronde ${n.r + 1} · detik ${Math.round(n.e)} · ${Math.round(n.wpm)} WPM`;
         });
         svg.addEventListener('pointerleave', () => { cross.style.display = 'none'; tip.style.display = 'none'; });
+        // Legenda warna ronde (di luar area scroll supaya selalu terlihat)
+        let lgd = document.getElementById('st-legend');
+        if (!lgd) { lgd = document.createElement('div'); lgd.id = 'st-legend'; host.parentNode.insertBefore(lgd, host.nextSibling); }
+        lgd.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;color:var(--text-secondary)';
+        lgd.setAttribute('aria-label', 'Legenda warna ronde');
+        lgd.innerHTML = rounds.map((r, i) => `<span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text-primary)"><i style="display:inline-block;width:16px;height:4px;border-radius:2px;background:var(--c${i + 1})"></i>R${r.roundNumber} · ${stEsc(r.shortTag)} <span style="font-weight:600;color:var(--text-secondary);${stMono}">${r.netWpm} WPM</span></span>`).join('')
+          + `<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:16px;border-top:2px dashed var(--text-secondary);opacity:.8"></i>Rata-rata</span>`
+          + `<span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--text-secondary);background:var(--bg-card)"></i>Puncak</span>`;
 
         // ---- Perbandingan ronde (batang) ----
         const maxW = Math.max(1, ...rounds.map((r) => r.netWpm));
@@ -2457,6 +2491,25 @@
         return s.trimEnd() + '…';
       }
 
+      // Ikon perisai rank (digambar vektor, tidak bergantung emoji/font perangkat)
+      function drawRankShield(ctx, cx, cy, s, color, n) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - s);
+        ctx.lineTo(cx + s * 0.9, cy - s * 0.6);
+        ctx.lineTo(cx + s * 0.9, cy + s * 0.15);
+        ctx.quadraticCurveTo(cx + s * 0.9, cy + s * 0.75, cx, cy + s);
+        ctx.quadraticCurveTo(cx - s * 0.9, cy + s * 0.75, cx - s * 0.9, cy + s * 0.15);
+        ctx.lineTo(cx - s * 0.9, cy - s * 0.6);
+        ctx.closePath();
+        ctx.fillStyle = color; ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(s)}px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(n), cx, cy + s * 0.35);
+        ctx.restore();
+      }
+
       async function generateAndDownloadPNG() {
         const summary = computeOverallSummary();
         const P = getPngPalette();
@@ -2476,7 +2529,10 @@
         const canvas = dom.exportCanvas;
         const scale = 2; // 2x ketajaman Retina
         const W = 1080;
-        const H = 1350; // rasio 4:5, nyaman dilihat di WhatsApp
+        // Tinggi kartu mengikuti isi (jumlah ronde) agar tidak ada elemen yang terpotong
+        const NR = Math.max(1, state.roundResults.length);
+        const ROW_H = 134, ROW_GAP = 14, GRID_H = 172, HERO_H = 230, STATS_H = 92, VAL_H = 112;
+        const H = 40 + 254 + 24 + GRID_H + 30 + HERO_H + 36 + 16 + NR * (ROW_H + ROW_GAP) + 8 + STATS_H + 22 + VAL_H + 60 + 40;
         canvas.width = W * scale;
         canvas.height = H * scale;
         const ctx = canvas.getContext('2d');
@@ -2516,6 +2572,23 @@
         ctx.fillRect(pad, pad, cardW, 8);
         ctx.restore();
 
+        // Aksen titik halus di pojok kanan atas (memudar ke bawah dan ke kiri)
+        ctx.save();
+        drawRoundedRect(ctx, pad, pad, cardW, cardH, 28);
+        ctx.clip();
+        for (let gx = pad + 12; gx < pad + cardW; gx += 22) {
+          for (let gy = pad + 20; gy < pad + 230; gy += 22) {
+            const a = 0.9 * (1 - (gy - pad) / 230) * Math.pow((gx - pad) / cardW, 1.6);
+            if (a < 0.04) continue;
+            ctx.globalAlpha = a;
+            ctx.fillStyle = P.border;
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
         const innerX = pad + 48;
         const innerW = cardW - 96;
         const innerR = innerX + innerW;
@@ -2545,11 +2618,10 @@
         T('SMK Telkom Purwokerto · School of Global Technopreneur', innerX + 76, logoY + 47, `500 14px ${SANS}`, P.muted);
 
         ctx.font = `700 11px ${SANS}`;
-        const chipLabel = 'HASIL RESMI';
+        const chipLabel = state.mode === 'simulation' ? 'HASIL SIMULASI' : 'HASIL RESMI';
         const chipW = ctx.measureText(chipLabel).width + 28;
         box(innerR - chipW, logoY + 2, chipW, 28, 14, P.accentSoft, P.accentBorder, 1);
         T(chipLabel, innerR - chipW / 2, logoY + 21, `700 11px ${SANS}`, P.accentText, 'center');
-        T(summary.dateStr, innerR, logoY + 52, `500 13px ${SANS}`, P.muted, 'right');
 
         // ── Identitas peserta ──
         let y = logoY + 56 + 34;
@@ -2572,32 +2644,71 @@
         y += 46;
         T(fitText(ctx, state.participantName, innerW), innerX, y, `800 ${nameSize}px ${SANS}`, P.text);
 
-        y += 20;
-        const chips = [
-          { text: state.participantClass, bg: P.inset, border: P.border, color: P.text },
-          { text: `Token ${state.token}`, bg: P.accentSoft, border: P.accentBorder, color: P.accentText },
-          { text: `RANK ${rankOf(Number(summary.avgWpm)).name.toUpperCase()}`, bg: P.inset, border: P.border, color: P.text }
+        // ── Grid identitas & waktu pengerjaan ──
+        y += 24;
+        const gridTop = y;
+        const violTab = state.tabSwitchCount, violFs = state.fsExitCount, violVs = state.vsCount;
+        const violTotal = violTab + violFs + violVs;
+        const modeTxt = `${state.mode === 'simulation' ? 'Simulasi' : 'Resmi'} · ${state.roundDurationSec} dtk/ronde`;
+        const info = [
+          { label: 'KELAS', value: state.participantClass, color: P.text },
+          { label: 'TOKEN PAKET', value: state.token, color: P.accentText },
+          { label: 'MODE', value: modeTxt, color: P.text },
+          { label: 'TANGGAL', value: summary.dateStr, color: P.text },
+          { label: 'JAM MULAI', value: summary.startTimeStr, color: P.text },
+          { label: 'JAM SELESAI', value: summary.endTimeStr, color: P.text },
+          { label: 'DURASI TOTAL', value: summary.durationStr, color: P.ok },
+          { label: 'PELANGGARAN', value: `${violTotal}x`, color: violTotal > 0 ? P.warn : P.ok, sub: `Tab ${violTab} · Layar ${violFs} · Source ${violVs}` }
         ];
-        let chipX = innerX;
-        chips.forEach((c) => {
-          ctx.font = `700 14px ${MONO}`;
-          const w = ctx.measureText(c.text).width + 32;
-          box(chipX, y, w, 36, 18, c.bg, c.border, 1);
-          T(c.text, chipX + 16, y + 24, `700 14px ${MONO}`, c.color);
-          chipX += w + 12;
+        box(innerX, gridTop, innerW, GRID_H, 18, P.inset, P.border, 1.5);
+        const gCols = 4, gCellW = innerW / gCols, gCellH = GRID_H / 2;
+        ctx.strokeStyle = P.border; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(innerX + 18, gridTop + gCellH); ctx.lineTo(innerR - 18, gridTop + gCellH); ctx.stroke();
+        info.forEach((a, i) => {
+          const col = i % gCols, row = Math.floor(i / gCols);
+          const cx0 = innerX + col * gCellW, cy0 = gridTop + row * gCellH;
+          if (col > 0) { ctx.beginPath(); ctx.moveTo(cx0, cy0 + 18); ctx.lineTo(cx0, cy0 + gCellH - 18); ctx.stroke(); }
+          const maxTxtW = gCellW - 40;
+          T(a.label, cx0 + 22, cy0 + 32, `700 10.5px ${SANS}`, P.muted);
+          let fs = 16;
+          ctx.font = `700 ${fs}px ${MONO}`;
+          while (fs > 11 && ctx.measureText(a.value).width > maxTxtW) { fs -= 1; ctx.font = `700 ${fs}px ${MONO}`; }
+          T(fitText(ctx, a.value, maxTxtW), cx0 + 22, cy0 + 60, `700 ${fs}px ${MONO}`, a.color);
+          if (a.sub) { ctx.font = `500 10.5px ${SANS}`; T(fitText(ctx, a.sub, maxTxtW), cx0 + 22, cy0 + 77, `500 10.5px ${SANS}`, P.muted); }
         });
 
         // ── Kartu hero: skor akhir + cincin akurasi ──
-        y += 36 + 30;
-        const heroH = 230;
+        y = gridTop + GRID_H + 30;
+        const heroH = HERO_H;
         box(innerX, y, innerW, heroH, 22, P.accentSoft, P.accentBorder, 1.5);
 
+        const rk = rankOf(Number(summary.avgWpm));
         T('SKOR AKHIR · RATA-RATA NET WPM', innerX + 36, y + 46, `700 12px ${SANS}`, P.accentText);
-        ctx.font = `800 100px ${MONO}`;
-        const wpmW = ctx.measureText(String(summary.avgWpm)).width;
-        T(String(summary.avgWpm), innerX + 36, y + 150, `800 100px ${MONO}`, P.accent);
-        T('WPM', innerX + 36 + wpmW + 14, y + 150, `700 26px ${MONO}`, P.accentText);
-        T(`dari 3 ronde  ·  ${summary.totalChars.toLocaleString('id-ID')} karakter diketik`, innerX + 36, y + 196, `500 14px ${SANS}`, P.text2);
+
+        // Skor besar: kecilkan otomatis bila angkanya terlalu lebar
+        const wpmStr = String(summary.avgWpm);
+        const leftMax = innerR - 300 - (innerX + 36) - 24;
+        const numFont = (sz) => `800 ${sz}px ${MONO}`;
+        const needW = (sz) => { ctx.font = numFont(sz); return ctx.measureText(wpmStr).width + 14 + sz * 0.5; };
+        let numSize = 100;
+        while (numSize > 56 && needW(numSize) > leftMax) numSize -= 4;
+        ctx.font = numFont(numSize);
+        const wpmW = ctx.measureText(wpmStr).width;
+        T(wpmStr, innerX + 36, y + 150, numFont(numSize), P.accent);
+        T('WPM', innerX + 36 + wpmW + 14, y + 150, `700 ${Math.round(numSize * 0.26)}px ${MONO}`, P.accentText);
+        T(`dari ${state.roundResults.length} ronde  ·  ${summary.totalChars.toLocaleString('id-ID')} karakter diketik`, innerX + 36, y + 196, `500 14px ${SANS}`, P.text2);
+
+        // Lencana rank (perisai bernomor tingkat + nama + target berikutnya)
+        const pillTxt = rk.name.toUpperCase();
+        ctx.font = `800 14px ${SANS}`;
+        const pillW = ctx.measureText(pillTxt).width + 62;
+        const pillX = innerR - 300 - 28 - pillW;
+        const pillY = y + 24;
+        box(pillX, pillY, pillW, 36, 18, P.card, rk.color, 2);
+        drawRankShield(ctx, pillX + 20, pillY + 18, 11, rk.color, rk.idx + 1);
+        T(pillTxt, pillX + 40, pillY + 24, `800 14px ${SANS}`, P.text);
+        const nxt = rk.idx < 5 ? `Berikutnya: ${RANKS[rk.idx + 1].name} (${CFG.ranks[rk.idx + 1]} WPM)` : 'Rank tertinggi tercapai';
+        T(nxt, innerR - 300 - 28, pillY + 58, `500 12px ${SANS}`, P.text2, 'right');
 
         const divX = innerR - 300;
         ctx.strokeStyle = P.accentBorder;
@@ -2633,8 +2744,9 @@
 
         const rows = state.roundResults;
         const maxWpm = Math.max(1, ...rows.map((r) => r.netWpm));
-        const rowH = 112;
-        const rowGap = 14;
+        const rowH = ROW_H;
+        const rowGap = ROW_GAP;
+        const hms = (ms) => (ms ? formatTimeWIB(new Date(ms)).replace(' WIB', '') : '--:--:--');
         rows.forEach((r, i) => {
           const ry = y + i * (rowH + rowGap);
           box(innerX, ry, innerW, rowH, 18, P.card, P.border, 1.5);
@@ -2662,61 +2774,67 @@
           T(titleShort, colX + tagW + 10, ry + 37, `700 15px ${SANS}`, P.text);
 
           // Bar Net WPM relatif terhadap ronde terbaik
-          const barY = ry + 58;
+          const barY = ry + 56;
           box(colX, barY, leftColW, 10, 5, P.inset);
           const fillW = Math.max(r.netWpm > 0 ? 10 : 0, leftColW * (r.netWpm / maxWpm));
           if (fillW > 0) box(colX, barY, fillW, 10, 5, P.accent);
 
-          T(`Benar ${r.correctChars}  ·  Salah ${r.incorrectChars}`, colX, ry + 94, `500 12.5px ${SANS}`, P.muted);
+          ctx.font = `500 12.5px ${SANS}`;
+          T(fitText(ctx, `Benar ${r.correctChars}  ·  Salah ${r.incorrectChars}  ·  Gross ${r.grossWpm} WPM`, leftColW), colX, ry + 90, `500 12.5px ${SANS}`, P.muted);
+          // Waktu pengerjaan ronde: jam mulai – jam selesai dan durasi
+          const hasT = r.startedAt && r.endedAt;
+          const tLine = hasT ? `${hms(r.startedAt)} – ${hms(r.endedAt)} WIB  ·  ${formatDurationIndonesian(r.endedAt - r.startedAt)}` : 'Waktu ronde tidak tercatat';
+          ctx.font = `600 12px ${MONO}`;
+          T(fitText(ctx, tLine, leftColW), colX, ry + 114, `600 12px ${MONO}`, P.text2);
 
           // Kolom kanan: WPM + akurasi
           const rx = innerR - 28;
           ctx.font = `700 14px ${MONO}`;
           const unitW = ctx.measureText(' WPM').width;
-          T(' WPM', rx, ry + 52, `700 14px ${MONO}`, P.muted, 'right');
-          T(String(r.netWpm), rx - unitW, ry + 52, `800 36px ${MONO}`, P.accent, 'right');
-          T(`Akurasi ${r.accuracy}%`, rx, ry + 84, `700 14px ${SANS}`, P.text, 'right');
+          T(' WPM', rx, ry + 58, `700 14px ${MONO}`, P.muted, 'right');
+          T(String(r.netWpm), rx - unitW, ry + 58, `800 36px ${MONO}`, P.accent, 'right');
+          T(`Akurasi ${r.accuracy}%`, rx, ry + 90, `700 14px ${SANS}`, P.text, 'right');
         });
 
-        // ── Audit waktu & integritas ──
+        // ── Ringkasan statistik ──
         y += rows.length * (rowH + rowGap) + 8;
-        const auditH = 92;
-        box(innerX, y, innerW, auditH, 18, P.inset, P.border, 1.5);
-        const violTotal = state.tabSwitchCount + state.fsExitCount + state.vsCount;
-        const tabWarn = violTotal > 0;
-        const audit = [
-          { label: 'JAM MULAI', value: summary.startTimeStr, color: P.text },
-          { label: 'JAM SELESAI', value: summary.endTimeStr, color: P.text },
-          { label: 'DURASI TOTAL', value: summary.durationStr, color: P.ok },
-          { label: 'PELANGGARAN', value: `${violTotal}x`, color: tabWarn ? P.warn : P.ok }
+        box(innerX, y, innerW, STATS_H, 18, P.inset, P.border, 1.5);
+        const best = rows.reduce((b, r) => (r.netWpm > b.netWpm ? r : b), rows[0] || { roundNumber: '-', netWpm: 0 });
+        const sumOk = rows.reduce((a, r) => a + r.correctChars, 0);
+        const sumBad = rows.reduce((a, r) => a + r.incorrectChars, 0);
+        const avgGross = rows.length ? (rows.reduce((a, r) => a + r.grossWpm, 0) / rows.length).toFixed(1) : '0.0';
+        const stats = [
+          { label: 'RONDE TERCEPAT', value: `Ronde ${best.roundNumber} · ${best.netWpm} WPM`, color: P.text },
+          { label: 'TOTAL BENAR / SALAH', value: `${sumOk.toLocaleString('id-ID')} / ${sumBad.toLocaleString('id-ID')}`, color: P.text },
+          { label: 'GROSS WPM RATA-RATA', value: `${avgGross} WPM`, color: P.accentText }
         ];
-        const cellW = innerW / audit.length;
-        audit.forEach((a, i) => {
-          const cx = innerX + i * cellW + 24;
+        const sCellW = innerW / stats.length;
+        stats.forEach((a, i) => {
+          const cx = innerX + i * sCellW + 24;
           if (i > 0) {
-            ctx.strokeStyle = P.border;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(innerX + i * cellW, y + 20);
-            ctx.lineTo(innerX + i * cellW, y + auditH - 20);
-            ctx.stroke();
+            ctx.strokeStyle = P.border; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(innerX + i * sCellW, y + 20); ctx.lineTo(innerX + i * sCellW, y + STATS_H - 20); ctx.stroke();
           }
           T(a.label, cx, y + 34, `700 10.5px ${SANS}`, P.muted);
-          ctx.font = `700 16px ${MONO}`;
-          T(fitText(ctx, a.value, cellW - 36), cx, y + 64, `700 16px ${MONO}`, a.color);
+          let fs = 18;
+          ctx.font = `800 ${fs}px ${MONO}`;
+          while (fs > 11 && ctx.measureText(a.value).width > sCellW - 44) { fs -= 1; ctx.font = `800 ${fs}px ${MONO}`; }
+          T(fitText(ctx, a.value, sCellW - 44), cx, y + 66, `800 ${fs}px ${MONO}`, a.color);
         });
 
-        // ── Kode validasi ──
-        y += auditH + 22;
-        const valH = 96;
-        box(innerX, y, innerW, valH, 18, P.card, P.border, 1.5);
-        T('KODE VALIDASI HASIL', innerX + 28, y + 34, `700 11px ${SANS}`, P.muted);
-        T(summary.hash, innerX + 28, y + 70, `800 28px ${MONO}`, P.text);
-        T('Kode yang sama tercantum pada', innerR - 28, y + 44, `500 12.5px ${SANS}`, P.muted, 'right');
-        T('rekap WhatsApp peserta.', innerR - 28, y + 63, `500 12.5px ${SANS}`, P.muted, 'right');
+        // ── Kode validasi & integritas ──
+        y += STATS_H + 22;
+        box(innerX, y, innerW, VAL_H, 18, P.card, P.border, 1.5);
+        T('KODE VALIDASI HASIL', innerX + 28, y + 36, `700 11px ${SANS}`, P.muted);
+        T(summary.hash, innerX + 28, y + 80, `800 30px ${MONO}`, P.text);
+        T(`Dilanjutkan setelah refresh: ${state.resumeCount || 0}x`, innerR - 28, y + 42, `700 12.5px ${SANS}`, P.text2, 'right');
+        T('Kode yang sama tercantum pada', innerR - 28, y + 68, `500 12.5px ${SANS}`, P.muted, 'right');
+        T('rekap WhatsApp peserta.', innerR - 28, y + 87, `500 12.5px ${SANS}`, P.muted, 'right');
 
         // ── Footer ──
-        T('Dokumen dihasilkan otomatis oleh Sistem Typing Contest SMK Telkom Purwokerto.',
+        const nowD = new Date();
+        ctx.font = `500 11.5px ${SANS}`;
+        T(fitText(ctx, `Dokumen dihasilkan otomatis oleh Sistem Typing Contest SMK Telkom Purwokerto · dibuat ${formatDateIndonesian(nowD)}, ${formatTimeWIB(nowD)}`, innerW),
           innerX, pad + cardH - 26, `500 11.5px ${SANS}`, P.muted);
 
         // ── Unduh ──
@@ -2788,6 +2906,7 @@
         if (fxBarAnim) { fxBarAnim.cancel(); fxBarAnim = null; }
         fxBar.style.opacity = '0'; fxBadge.style.opacity = '0';
         fxRaceInit();
+        sessReset();
       }
       function fxStartBar() {
         if (!FX_ON && !fxRaceOn) return;
@@ -2860,13 +2979,25 @@
       }
 
 
+
+      /* --- Ikon SVG (konsisten di semua perangkat, menggantikan emoji) --- */
+      const ICO_ROCKET = (boost) => `<svg viewBox="0 0 34 20" width="32" height="19" style="display:block;overflow:visible" aria-hidden="true">
+        ${boost
+          ? '<g class="rk-fire" style="transform-box:fill-box;transform-origin:100% 50%"><path d="M9 10 L-3 5.5 L1 10 L-3 14.5 Z" fill="#F97316"/><path d="M9 10 L1 7.8 L3.4 10 L1 12.2 Z" fill="#FACC15"/></g>'
+          : '<path d="M9 10 L4.5 8 L6 10 L4.5 12 Z" fill="#FBBF24"/>'}
+        <path d="M11 6.2 L7 1 L15.5 5.2 Z" fill="#EF4444"/><path d="M11 13.8 L7 19 L15.5 14.8 Z" fill="#EF4444"/>
+        <path d="M9 10 C9 6.4 14.5 4.6 20.5 4.6 C25.5 4.6 29.6 8 32 10 C29.6 12 25.5 15.4 20.5 15.4 C14.5 15.4 9 13.6 9 10 Z" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M26 5.7 C28.6 6.6 30.4 8.4 32 10 C30.4 11.6 28.6 13.4 26 14.3 C27.6 12.4 27.6 7.6 26 5.7 Z" fill="#EF4444"/>
+        <circle cx="19.5" cy="10" r="2.6" fill="#38BDF8" stroke="#64748B" stroke-width="1.1"/></svg>`;
+      const ICO_GHOST = (w = 22, inline = false) => `<svg viewBox="0 0 24 26" width="${w}" height="${Math.round(w * 26 / 24)}" style="${inline ? 'display:inline-block;vertical-align:-3px' : 'display:block'}" aria-hidden="true"><path d="M4 24 V11 A8 8 0 0 1 20 11 V24 L17.33 21.6 L14.67 24 L12 21.6 L9.33 24 L6.67 21.6 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="11" r="1.8" fill="#1E293B"/><circle cx="15" cy="11" r="1.8" fill="#1E293B"/><ellipse cx="12" cy="15.6" rx="1.5" ry="1.9" fill="#1E293B"/></svg>`;
+
       /* --- Lintasan balapan melawan ghost + hitung mundur 3-2-1-GO --- */
       const fxTrack = document.createElement('div');
       fxTrack.style.cssText = 'display:none;margin:-6px 0 16px';
       fxTrack.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font:700 11px 'JetBrains Mono',monospace;color:var(--text-secondary);margin-bottom:6px"><span id="race-label"></span><span id="race-status"></span></div>
         <div style="position:relative;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-canvas);padding:4px 34px 4px 10px">
-          <div style="position:relative;height:28px;border-bottom:2px dashed var(--border-subtle)"><span id="race-me" style="position:absolute;left:0;top:0;font-size:20px;line-height:28px;transition:left .25s linear,transform .25s linear"><span id="race-me-i" style="display:inline-block">🚀</span></span></div>
-          <div style="position:relative;height:28px"><span id="race-ghost" style="position:absolute;left:0;top:0;font-size:20px;line-height:28px;opacity:.75">👻</span></div>
+          <div style="position:relative;height:28px;border-bottom:2px dashed var(--border-subtle)"><span id="race-me" style="position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;transition:left .25s linear,transform .25s linear"><span id="race-me-i" style="display:inline-block">${ICO_ROCKET(false)}</span></span></div>
+          <div style="position:relative;height:28px"><span id="race-ghost" style="position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;opacity:.8">${ICO_GHOST(22)}</span></div>
           <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px">🏁</span>
         </div>`;
       dom.textViewport.parentNode.insertBefore(fxTrack, dom.textViewport);
@@ -2882,7 +3013,7 @@
         if (fxGhostAnim) { fxGhostAnim.cancel(); fxGhostAnim = null; }
         fxFinished = false;
         if (!state.roundResults.length) fxRaceLog = [];
-        clearTimeout(fxBoostT); fxMeI.textContent = '🚀';
+        clearTimeout(fxBoostT); fxMeI.innerHTML = ICO_ROCKET(false);
         fxGhost.style.left = '0%'; fxGhost.style.transform = 'none';
         fxMe.style.left = '0%'; fxMe.style.transform = 'none';
         fxRaceOn = CFG.ghostMode !== 'off';
@@ -2893,7 +3024,7 @@
         const wpm = Math.max(10, prev ? last.netWpm : CFG.ghostWpm);
         fxGhostWpm = wpm;
         fxGhostTotal = (wpm * 5 * state.roundDurationSec) / 60;
-        fxLabel.textContent = prev ? `👻 Ghost · kecepatan Ronde ${last.roundNumber} (${wpm} WPM)` : `👻 Ghost · ${wpm} WPM`;
+        fxLabel.innerHTML = prev ? `${ICO_GHOST(13, true)} Ghost · kecepatan Ronde ${last.roundNumber} (${wpm} WPM)` : `${ICO_GHOST(13, true)} Ghost · ${wpm} WPM`;
         fxStatus.textContent = 'Siap balapan!'; fxStatus.style.color = 'var(--text-secondary)';
       }
       function fxRaceUpdate() {
@@ -2919,18 +3050,20 @@
       function fxBoost() {
         if (!fxRaceOn || !FX_ON) return;
         clearTimeout(fxBoostT);
-        fxMeI.textContent = '🔥🚀';
+        fxMeI.innerHTML = ICO_ROCKET(true);
+        const fire = fxMeI.querySelector('.rk-fire');
+        if (fire) fire.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(1.45)' }], { duration: 140, iterations: Infinity, direction: 'alternate' });
         fxMeI.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
-        fxBoostT = setTimeout(() => { fxMeI.textContent = '🚀'; }, 1800);
+        fxBoostT = setTimeout(() => { fxMeI.innerHTML = ICO_ROCKET(false); }, 1800);
       }
       function fxSlip() {
         if (!fxRaceOn || !FX_ON) return;
-        clearTimeout(fxBoostT); fxMeI.textContent = '🚀';
+        clearTimeout(fxBoostT); fxMeI.innerHTML = ICO_ROCKET(false);
         fxMeI.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-35deg) translateY(-3px)' }, { transform: 'rotate(25deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'none' }], { duration: 450 });
       }
       function podiumHTML(e) {
         const col = (label, sub, win) => `<div style="flex:1;text-align:center"><div style="font-size:22px">${win ? '🥇' : '🥈'}</div><div style="font-weight:800;font-size:13px;color:var(--text-primary)">${label}</div><div style="font:600 11px 'JetBrains Mono',monospace;color:var(--text-secondary)">${sub}</div><div style="margin:6px auto 0;max-width:90px;height:${win ? 56 : 34}px;border-radius:10px 10px 0 0;background:${win ? 'var(--accent)' : 'var(--border-subtle)'}"></div></div>`;
-        const me = col('Kamu', `${e.me} WPM`, e.win), gh = col('👻 Ghost', `${e.gh} WPM`, !e.win);
+        const me = col('Kamu', `${e.me} WPM`, e.win), gh = col(`${ICO_GHOST(15, true)} Ghost`, `${e.gh} WPM`, !e.win);
         return `<div style="border:1px solid var(--border-subtle);border-radius:16px;padding:14px 16px;background:var(--bg-canvas);text-align:left"><div class="adm-lbl" style="margin-bottom:8px">Balapan Ronde ${e.round}: ${e.win ? 'kamu menang!' : 'ghost menang kali ini'}</div><div style="display:flex;align-items:flex-end;gap:12px">${e.win ? me + gh : gh + me}</div></div>`;
       }
       function fxRaceResult(correct, netWpm) {
@@ -2942,25 +3075,109 @@
         if (FX_ON && e.win) box.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 450 });
       }
       function fxCdEnd() {
-        clearInterval(fxCdIv); fxCd.style.display = 'none';
+        clearInterval(fxCdIv);
+        if (FX_ON && fxCd.style.display !== 'none') fxCd.animate([{ opacity: 0.96 }, { opacity: 0 }], { duration: 220 }).onfinish = () => { fxCd.style.display = 'none'; };
+        else fxCd.style.display = 'none';
         if (!state.cdActive) return;
         state.cdActive = false;
         if (!state.isArenaActive) return;
         dom.hiddenInput.focus();
         if (state.cdAuto) { state.cdAuto = false; startRoundCountdown(); }
       }
+      // Cincin progres radial (SVG) untuk hitung mundur dan jeda sesi
+      function ringMarkup(inner) {
+        return `<div style="position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center"><svg width="200" height="200" viewBox="0 0 200 200" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--border-subtle)" stroke-width="10"/><circle class="ring-fg" cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/></svg>${inner}</div>`;
+      }
       function fxCountdown() {
         clearInterval(fxCdIv);
+        fxCd.getAnimations().forEach((a) => a.cancel());
         state.cdAuto = false;
         if (!CFG.countdown) { state.cdActive = false; return; }
         state.cdActive = true;
         const seq = ['3', '2', '1', 'GO!']; let i = 0;
         const show = () => {
-          fxCd.style.display = 'flex'; fxCd.textContent = seq[i];
-          if (FX_ON) fxCd.animate([{ transform: 'scale(1.6)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: 0.35 }, { transform: 'scale(.9)', opacity: 0.8 }], { duration: 800, easing: 'ease-out' });
+          fxCd.style.display = 'flex';
+          const go = seq[i] === 'GO!';
+          fxCd.innerHTML = ringMarkup(`<span style="font:800 ${go ? 60 : 84}px 'JetBrains Mono',monospace;color:${go ? '#10B981' : 'var(--accent)'};line-height:1">${seq[i]}</span>`);
+          const fg = fxCd.querySelector('.ring-fg');
+          if (go) fg.setAttribute('stroke', '#10B981');
+          if (FX_ON) fg.animate([{ strokeDashoffset: 553 }, { strokeDashoffset: 0 }], { duration: 800, easing: 'linear', fill: 'forwards' }); else fg.style.strokeDashoffset = 0;
+          if (FX_ON) fxCd.firstElementChild.animate([{ transform: 'scale(1.5)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: 0.35 }, { transform: 'scale(.9)', opacity: 0.8 }], { duration: 800, easing: 'ease-out' });
         };
         show();
         fxCdIv = setInterval(() => { i += 1; if (i < seq.length) show(); else fxCdEnd(); }, 800);
+      }
+
+      /* --- 3 sesi per ronde dengan jeda singkat (waktu jeda tidak dihitung) --- */
+      const sessOv = document.createElement('div');
+      sessOv.style.cssText = 'position:absolute;inset:0;z-index:31;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;background:var(--bg-card);opacity:.97;text-align:center';
+      fxWrap.appendChild(sessOv);
+      const sessTag = document.createElement('span');
+      sessTag.style.cssText = 'font:700 12px "JetBrains Mono",monospace;padding:4px 10px;border-radius:8px;background:var(--bg-canvas);border:1px solid var(--border-subtle);color:var(--text-secondary)';
+      dom.roundLangTag.parentNode.insertBefore(sessTag, dom.roundLangTag);
+      const sessMarks = [33.333, 66.666].map((x) => {
+        const m = document.createElement('div');
+        m.style.cssText = `position:absolute;top:0;left:${x}%;width:3px;height:4px;background:var(--bg-card);pointer-events:none;z-index:6`;
+        fxWrap.appendChild(m); return m;
+      });
+      const sessOn = () => CFG.sessions && state.roundDurationSec >= 9;
+      function updateSessTag() {
+        sessTag.style.display = sessOn() ? '' : 'none';
+        sessMarks.forEach((m) => { m.style.display = sessOn() ? '' : 'none'; });
+        if (sessOn()) sessTag.textContent = `SESI ${Math.min(3, (state.cur ? state.cur.sessIdx : 0) + 1)}/3`;
+      }
+      function sessReset() {
+        clearInterval(state.restTimer); state.resting = false; sessOv.style.display = 'none';
+        updateSessTag();
+      }
+      function sessClose() {
+        const c = state.cur, el = state.roundDurationSec - state.roundTimerRemaining;
+        const correct = calculateLiveMetrics().correct, dt = el - c.sessE;
+        const w = dt > 0 ? Math.max(0, Math.round((correct - c.sessC) / 5 / (dt / 60))) : 0;
+        c.sessions.push(w); c.sessC = correct; c.sessE = el;
+        return w;
+      }
+      function sessFinalize() {
+        if (!sessOn() || !state.cur) return [];
+        if (state.cur.sessions.length < 3) sessClose();
+        return state.cur.sessions.slice();
+      }
+      function sessionDue() {
+        if (!sessOn() || state.cur.sessIdx >= 2) return false;
+        const el = state.roundDurationSec - state.roundTimerRemaining;
+        return el >= Math.round((state.roundDurationSec * (state.cur.sessIdx + 1)) / 3);
+      }
+      function startSessionRest() {
+        clearInterval(state.roundTimerInterval);
+        state.resting = true;
+        const n = state.cur.sessIdx + 1, w = sessClose();
+        let left = CFG.sessionRest;
+        dom.body.classList.remove('is-typing');
+        if (fxBarAnim) fxBarAnim.pause();
+        if (fxGhostAnim) fxGhostAnim.pause();
+        sessOv.getAnimations().forEach((x) => x.cancel());
+        sessOv.innerHTML = `<div class="adm-lbl" style="margin:0">Sesi ${n} selesai · ${w} WPM</div>${ringMarkup(`<span id="rest-num" style="font:800 64px 'JetBrains Mono',monospace;color:var(--accent);line-height:1">${left}</span>`)}<div style="font-size:13px;color:var(--text-secondary);max-width:420px">Istirahatkan jari. Sesi ${n + 1} dimulai otomatis. Teks lanjut dari posisi terakhir, waktu istirahat tidak dihitung.</div>`;
+        sessOv.style.display = 'flex';
+        if (FX_ON) sessOv.querySelector('.ring-fg').animate([{ strokeDashoffset: 0 }, { strokeDashoffset: 553 }], { duration: left * 1000, easing: 'linear', fill: 'forwards' });
+        dom.hiddenInput.blur();
+        state.restTimer = setInterval(() => {
+          left -= 1;
+          if (left <= 0) endSessionRest();
+          else { const el = document.getElementById('rest-num'); if (el) el.textContent = left; }
+        }, 1000);
+        saveProgress();
+      }
+      function endSessionRest() {
+        clearInterval(state.restTimer); state.resting = false;
+        if (FX_ON && sessOv.style.display !== 'none') sessOv.animate([{ opacity: 0.97 }, { opacity: 0 }], { duration: 220 }).onfinish = () => { sessOv.style.display = 'none'; };
+        else sessOv.style.display = 'none';
+        if (!state.isArenaActive) return;
+        state.cur.sessIdx += 1; updateSessTag();
+        dom.body.classList.add('is-typing');
+        if (fxBarAnim) fxBarAnim.play();
+        if (fxGhostAnim) fxGhostAnim.play();
+        state.roundTimerInterval = setInterval(roundTick, 1000);
+        dom.hiddenInput.focus();
       }
 
       /* ---------------------------------------------------------
@@ -2969,16 +3186,20 @@
       const LS = { prog: 'stematel_typing_progress_v1', cfg: 'stematel_typing_cfg_v1', sets: 'stematel_typing_sets_v1', res: 'stematel_typing_results_v1', pin: 'stematel_typing_pin_v1' };
       const PIN_SALT = 'stm-typing-admin|';
       const PIN_DEFAULT_HASH = 'e0370c5d9ad0d5b5897cce247d33255a851be94d9aa78be3e115d6d25b0b90a4';
-      const CFG_DEF = { offRound: 180, offBreak: 30, simRound: 15, simBreak: 5, minAcc: 0, fullscreen: true, showTokens: true, autoSave: true, ghostMode: 'target', ghostWpm: 60, countdown: true, resumeDeduct: true, ranks: [0, 20, 30, 40, 55, 70] };
+      const CFG_DEF = { offRound: 180, offBreak: 30, simRound: 15, simBreak: 5, minAcc: 0, fullscreen: true, showTokens: true, autoSave: true, ghostMode: 'target', ghostWpm: 60, countdown: true, resumeDeduct: true, sessions: true, sessionRest: 5, ranks: [0, 20, 30, 40, 55, 70] };
       const $ = (id) => document.getElementById(id);
       const ls = {
         get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
         set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { showToast('Penyimpanan peramban ditolak/penuh.'); return false; } }
       };
+      // Migrasi data lama: token KLOTER-xx / PAKET-xx diganti PAKET-xx pada data tersimpan di peramban
+      ['sets', 'res', 'prog'].forEach((k) => {
+        try { const raw = localStorage.getItem(LS[k]); if (raw && /KLOTER-|PAKET-/.test(raw)) localStorage.setItem(LS[k], raw.replace(/KLOTER-|PAKET-/g, 'PAKET-')); } catch (e) { /* abaikan */ }
+      });
       const CFG = Object.assign({}, CFG_DEF, ls.get(LS.cfg, {}));
       /* Paragraf tambahan agar naskah cukup panjang untuk pengetik cepat */
       const EXTRA_PARAS = {
-        'KLOTER-01': [
+        'PAKET-01': [
           ['Teknologi informasi telah mengubah cara pelajar mencari, mengolah, dan membagikan pengetahuan dalam kehidupan sehari-hari. Namun, kemudahan tersebut baru bermanfaat apabila kita mampu memilah sumber yang tepercaya, mencatat gagasan penting, serta menuliskannya kembali dengan bahasa yang jelas dan sopan.',
            'Setiap karya yang baik biasanya lahir dari proses yang panjang, mulai dari mengumpulkan bahan, menyusun kerangka, menulis draf pertama, hingga menyunting kalimat satu per satu. Pelajar yang sabar mengikuti proses tersebut akan menghasilkan tulisan yang rapi, bernas, dan layak dibaca banyak orang.',
            'Kebiasaan kecil yang dilakukan secara terus-menerus akan membentuk karakter yang kuat. Datang tepat waktu, menyelesaikan tugas sebelum tenggat, dan menghargai pendapat teman merupakan contoh sederhana yang pada akhirnya membawa kita menuju kedewasaan dan kepercayaan dari lingkungan sekitar.'],
@@ -2989,7 +3210,7 @@
            'Hitunglah dengan teliti: 125 + 75 = 200; 200 x 3 = 600; 600 : 4 = 150. Hasil akhirnya adalah 150 (seratus lima puluh), bukan 105! Catat juga alamat surel contoh, yaitu: info@contoh.sch.id, dan nomor telepon (0281) 555-0123.',
            'Pertanyaan penting hari ini: Mengapa ketelitian lebih utama daripada kecepatan semata? Jawabannya sederhana; satu kesalahan kecil, misalnya salah koma, titik, atau tanda hubung, dapat mengubah makna kalimat. Karena itu, periksa kembali: huruf kapital, angka (0-9), dan tanda baca lainnya!']
         ],
-        'KLOTER-02': [
+        'PAKET-02': [
           ['Belajar secara teratur jauh lebih efektif daripada belajar semalam suntuk menjelang ujian. Dengan membagi materi menjadi bagian kecil, mengulangnya secara berkala, dan menguji diri sendiri lewat latihan soal, ingatan akan lebih kuat dan rasa cemas saat menghadapi penilaian pun berkurang.',
            'Teman sebaya dapat menjadi sumber semangat yang besar bagi pelajar. Ketika kita belajar bersama, saling bertanya, dan merayakan kemajuan sekecil apa pun, suasana belajar terasa lebih hangat dan menyenangkan, sehingga tugas yang berat dapat diselesaikan tanpa beban yang berlebihan.',
            'Kejujuran adalah modal utama dalam setiap perlombaan dan pekerjaan. Hasil yang diperoleh dengan cara curang mungkin tampak membanggakan, tetapi tidak akan memberi rasa puas yang sejati. Sebaliknya, hasil yang diraih dengan usaha sendiri akan selalu terasa berharga dan layak dikenang.'],
@@ -3000,7 +3221,7 @@
            'Misalkan sebuah sekolah memiliki 36 siswa per kelas, 12 kelas per angkatan, dan 3 angkatan; totalnya 1.296 siswa! Jika 75% di antaranya aktif membaca, maka ada 972 pembaca setia. Bukankah angka itu membanggakan, Sahabat Stematel? Mari kita jaga bersama-sama.',
            'Perhatikan kalimat berikut: "Kakak berkata, \'Ayo berangkat sekarang!\'" Tanda petik di dalam petik memang jarang dipakai; namun, kamu tetap harus teliti. Selain itu, ingat singkatan seperti Dr., S.Pd., M.Kom., dan Ir. yang memakai titik, serta singkatan WIB yang tidak.']
         ],
-        'KLOTER-03': [
+        'PAKET-03': [
           ['Lingkungan yang bersih dan asri mencerminkan kepedulian warganya. Dengan membuang sampah pada tempatnya, memilah sampah organik dan anorganik, serta menanam pohon di halaman sekolah, kita ikut menjaga bumi agar tetap nyaman dihuni oleh generasi yang akan datang.',
            'Rasa ingin tahu adalah pintu menuju penemuan. Siswa yang berani bertanya, mencoba cara baru, dan tidak takut salah akan lebih cepat memahami sesuatu dibandingkan mereka yang hanya menunggu jawaban. Karena itu, biasakan bertanya dengan sopan dan mencari jawabannya secara mandiri.',
            'Persahabatan yang tulus ditandai dengan sikap saling menolong, saling mengingatkan, dan saling menghargai. Teman yang baik tidak hanya hadir saat kita senang, tetapi juga bersedia mendengarkan ketika kita merasa lelah, sehingga beban yang berat terasa lebih ringan untuk dipikul bersama.'],
@@ -3020,14 +3241,62 @@
            'Whatever the final ranking may be, every finalist has already achieved something remarkable by reaching this stage. Congratulate your rivals sincerely, thank the people who supported you, and carry the lessons from today into every new goal that you decide to pursue.'],
           ['Contoh pengumuman final: acara dimulai tepat pukul 13.30 WIB! Ketentuan: 3 ronde, masing-masing 180 detik, dan skor akhir dihitung dari rata-rata Net WPM. Ingat: huruf kapital, koma (,), titik (.), titik dua (:), serta tanda seru (!) wajib diketik persis seperti naskah!',
            'Contoh perhitungan: jika 450 karakter benar diketik dalam 3 menit, maka Net WPM = (450 : 5) : 3 = 30. Dengan 900 karakter, hasilnya 60; dengan 1.350 karakter, hasilnya 90! Catatan juri: "Konsistensi mengalahkan keberuntungan."',
-           'Daftar perlengkapan final: 10 laptop cadangan, 5 stopkontak, 2 kabel roll, dan 1 meja pengawas. Panitia memeriksa semuanya pukul 12.15 WIB; sesudah itu, peserta masuk berurutan: nomor 1-5 gelombang pertama, nomor 6-10 gelombang kedua. Tenang, teliti, dan tetap semangat!']
+           'Daftar perlengkapan final: 10 laptop cadangan, 5 stopkontak, 2 kabel roll, dan 1 meja pengawas. Panitia memeriksa semuanya pukul 12.15 WIB; sesudah itu, peserta masuk berurutan: nomor 1-5 paket pertama, nomor 6-10 paket kedua. Tenang, teliti, dan tetap semangat!']
         ]
       };
       Object.keys(EXTRA_PARAS).forEach((k) => EXTRA_PARAS[k].forEach((ps, i) => QUESTION_SETS[k].rounds[i].paragraphs.push(...ps)));
+      /* Paragraf tambahan tahap kedua (naskah makin panjang) */
+      const EXTRA_PARAS2 = {
+        'PAKET-01': [
+          ['Membaca buku setiap hari, walaupun hanya dua puluh menit, akan memperkaya kosakata dan melatih daya ingat. Pembaca yang tekun biasanya lebih mudah menyusun kalimat, memahami pendapat orang lain, serta menemukan gagasan baru ketika harus menulis laporan, makalah, atau pidato di depan kelas.',
+           'Gotong royong merupakan warisan budaya yang patut dijaga di tengah kehidupan modern. Ketika siswa bekerja sama membersihkan kelas, menyiapkan acara sekolah, atau membantu teman yang kesulitan, mereka belajar bahwa pekerjaan berat akan terasa ringan apabila dikerjakan bersama dengan hati yang ikhlas.',
+           'Disiplin bukan berarti mengekang diri, melainkan cara cerdas untuk mengatur waktu dan tenaga. Dengan jadwal yang jelas, peserta didik dapat membagi waktu antara belajar, berlatih, beristirahat, dan bersosialisasi, sehingga setiap hari terasa seimbang dan tujuan jangka panjang lebih mudah dicapai.'],
+          ['Learning a new skill requires patience, because progress often feels slow at the beginning. However, every hour of focused practice builds a foundation that makes the next step easier, and after a few weeks you may be surprised by how much you have improved without noticing it.',
+           'Good communication is more than speaking clearly. It also means listening carefully, asking thoughtful questions, and responding with kindness. Students who master these habits can work well with classmates, teachers, and future colleagues from many different backgrounds and cultures.',
+           'The internet connects millions of people every second, yet it also asks us to be careful. Before sharing a message or a photo, take a moment to think about whether it is true, helpful, and respectful, because words posted online can travel much farther than we ever expect.'],
+          ['Contoh agenda rapat OSIS: (1) pembukaan dan doa; (2) laporan kas, yaitu pemasukan Rp450.000 dan pengeluaran Rp275.000; (3) rencana kegiatan bulan depan; (4) pembagian tugas panitia; (5) penutup. Rapat dimulai pukul 15.30 WIB dan harus selesai sebelum pukul 17.00 WIB!',
+           'Perhatikan perbedaan berikut: "di" sebagai kata depan ditulis terpisah (di sekolah, di rumah), sedangkan "di-" sebagai awalan ditulis serangkai (dibaca, ditulis). Demikian pula, "ke" dan "dari" selalu terpisah. Jangan lupa: kata "sekedar" salah, yang benar adalah "sekadar"; "ijin" salah, yang benar "izin".',
+           'Soal cerita: Rina membeli 3 buku seharga Rp12.500 per buku, kemudian 2 pulpen seharga Rp4.750 per buah. Berapa kembaliannya jika ia membayar dengan uang Rp50.000? Jawab: 3 x 12.500 = 37.500; 2 x 4.750 = 9.500; total Rp47.000; kembalian Rp3.000. Benar, bukan?']
+        ],
+        'PAKET-02': [
+          ['Bahasa Indonesia adalah pemersatu bangsa yang terdiri atas ratusan suku dan bahasa daerah. Dengan menggunakan bahasa yang baik dan benar, kita dapat saling memahami, menghargai perbedaan, serta menjaga persatuan di tengah keberagaman yang menjadi kekuatan sekaligus kebanggaan negeri ini.',
+           'Seorang pemimpin yang baik tidak hanya pandai memberi perintah, tetapi juga bersedia mendengarkan masukan. Ia berani mengakui kesalahan, memberi teladan melalui perbuatan, dan memastikan setiap anggota tim merasa dihargai sehingga seluruh kegiatan dapat berjalan lancar dan menyenangkan.',
+           'Olahraga yang teratur memberi manfaat besar bagi tubuh dan pikiran. Selain menjaga kebugaran, aktivitas fisik membantu mengurangi rasa jenuh, meningkatkan konsentrasi belajar, dan melatih sikap sportif. Karena itu, luangkan waktu setiap pekan untuk bergerak, walaupun hanya dengan berjalan kaki.'],
+          ['Creativity is not a special gift that only a few people possess. It grows when we stay curious, try unusual ideas, and are willing to make mistakes along the way. Many useful inventions began as simple questions that someone refused to ignore.',
+           'Healthy sleep is one of the most important habits for students. A rested brain remembers lessons better, solves problems faster, and handles stress more calmly, so going to bed on time is often more helpful than studying for one extra hour late at night.',
+           'Volunteering gives young people a chance to see the world beyond their own classroom. By helping others, they learn empathy, responsibility, and teamwork, and they discover that even a small act of kindness can brighten the day of someone who really needs it.'],
+          ['Contoh pengumuman lomba: Pendaftaran dibuka tanggal 1-5 November 2026 melalui wali kelas masing-masing. Setiap kelas mengirim maksimal 3 perwakilan; peserta wajib membawa: kartu pelajar, laptop pribadi, serta charger. Pertanyaan? Hubungi panitia lewat nomor 0812-3456-7890 (jam kerja)!',
+           'Cermati tanda baca dalam kalimat ini: Ibu membeli apel, jeruk, mangga, dan anggur; lalu Ayah berkata, "Wah, banyak sekali!" Ternyata, buah-buahan itu untuk acara syukuran: tetangga, kerabat, dan teman-teman kantor akan datang pukul 19.00 WIB. Bukankah itu menyenangkan?',
+           'Rumus sederhana: kecepatan = jarak : waktu. Jika sebuah bus menempuh 180 km dalam 3 jam, maka kecepatannya 180 : 3 = 60 km/jam. Jika jaraknya naik 50% menjadi 270 km dengan kecepatan yang sama, waktunya 270 : 60 = 4,5 jam. Perhatikan koma desimalnya (,) dengan teliti!']
+        ],
+        'PAKET-03': [
+          ['Kewirausahaan tumbuh dari keberanian melihat peluang di sekitar kita. Siswa yang terbiasa mengamati kebutuhan masyarakat, menyusun rencana sederhana, dan berani mencoba dengan modal kecil akan belajar mengelola risiko, menghitung keuntungan, serta menghargai kerja keras dalam setiap proses usaha.',
+           'Kesehatan mental sama pentingnya dengan kesehatan fisik. Ketika merasa lelah atau tertekan, jangan ragu untuk bercerita kepada keluarga, sahabat, guru, atau konselor sekolah. Dengan berbagi, beban terasa lebih ringan, dan kita dapat menemukan jalan keluar yang tidak terpikirkan saat sendirian.',
+           'Tradisi dan budaya daerah adalah kekayaan yang tidak ternilai harganya. Batik, wayang, gamelan, tarian, dan kuliner khas setiap daerah perlu dikenalkan kepada generasi muda agar tidak hilang ditelan zaman. Mencintai budaya sendiri adalah langkah awal untuk dihormati di mata dunia.'],
+          ['Curiosity drives every great discovery. When students ask why the sky is blue, how a computer works, or what makes a story exciting, they begin a journey that can lead to new careers, new friendships, and ideas that might one day improve the lives of many people.',
+           'Being punctual shows respect for other people and for yourself. Arriving on time, finishing tasks before deadlines, and keeping promises build trust, and trust is the foundation of every successful project, whether it takes place in a classroom, a workshop, or a company.',
+           'A good presentation tells a clear story. Start with a simple message, support it with a few strong examples, and finish with a memorable conclusion. Practice aloud, watch your pace, and remember that a calm voice and honest eye contact often matter more than fancy slides.'],
+          ['Contoh jadwal pelajaran hari Senin: pukul 07.00-07.45 Upacara; 07.45-09.15 Matematika; 09.15-09.30 Istirahat; 09.30-11.00 Bahasa Inggris; 11.00-12.30 Pemrograman Dasar. Catatan: bawa buku paket, alat tulis, dan jaket; jangan lupa, topi wajib dipakai saat upacara!',
+           'Periksa ejaan dengan cermat: "aktivitas" bukan "aktifitas"; "analisis" bukan "analisa"; "kualitas" bukan "kwalitas"; "praktik" bukan "praktek"; "risiko" bukan "resiko". Selain itu, bedakan "dari pada" dan "daripada", serta "kepada" dan "ke pada". Teliti itu penting, bukan?',
+           'Contoh laporan nilai: Matematika 85; Bahasa Indonesia 90; Bahasa Inggris 88; Pemrograman 92; PJOK 80. Jumlah = 435; rata-rata = 435 : 5 = 87. Jika target rata-rata adalah 90, maka tambahan nilai yang dibutuhkan adalah (90 x 5) - 435 = 15 poin. Semangat!']
+        ],
+        'FINAL': [
+          ['Lomba mengetik mengajarkan bahwa kecepatan lahir dari ketenangan. Jari yang terlatih tidak perlu dipaksa berlari, sebab ritme yang stabil akan membawa peserta melewati satu kalimat demi kalimat dengan akurat. Percayalah pada latihan yang sudah dijalani, lalu biarkan tangan bekerja dengan mantap.',
+           'Setiap peserta final membawa cerita perjuangan masing-masing, mulai dari latihan sepulang sekolah hingga belajar mengendalikan rasa gugup. Apa pun hasilnya nanti, proses yang telah dilalui adalah bekal berharga untuk menghadapi ujian, pekerjaan, dan tantangan hidup yang lebih besar di masa depan.',
+           'Sportivitas ditunjukkan bukan hanya saat menang, tetapi juga ketika menerima kekalahan dengan lapang dada. Peserta yang mengucapkan selamat kepada lawannya, menghormati keputusan juri, dan tetap menjaga sopan santun sedang menunjukkan kualitas diri yang jauh lebih bernilai daripada sekadar angka.'],
+          ['Speed without accuracy is only noise, and accuracy without speed may waste precious time. The best typists learn to balance both by keeping their eyes on the text, trusting their fingers, and correcting a mistake quickly instead of worrying about it for several seconds.',
+           'Nervousness is a sign that something important is happening. Rather than fighting it, take a deep breath, relax your shoulders, and focus on the next word. The feeling will soon fade, leaving only the quiet rhythm of keys and the satisfaction of steady progress.',
+           'At the end of the contest, remember to thank the organizers, the judges, and every volunteer who helped to make this event possible. Their effort, often unseen, allows all of us to compete fairly, learn something new, and enjoy a memorable day together as a school community.'],
+          ['Contoh aturan final: peserta wajib hadir 15 menit sebelum acara; dilarang membuka aplikasi lain, berpindah tab, atau berbicara dengan peserta di dekatnya! Apabila terjadi kendala teknis, angkat tangan dan tunggu pengawas. Ingat: tanda baca (. , ; : ! ?) dan huruf kapital harus persis seperti naskah.',
+           'Contoh perhitungan akurasi: jika dari 600 karakter yang diketik terdapat 12 karakter salah, maka akurasinya = (588 : 600) x 100% = 98%. Bila ada 30 karakter salah, akurasinya turun menjadi 95%. Selisih 3 poin mungkin tampak kecil; namun, pada babak final, angka itu bisa menentukan peringkat!',
+           'Daftar urutan tampil (contoh): No. 1 - Alya, XI PPLG 2; No. 2 - Bima, X TJKT 1; No. 3 - Citra, XI TJKT 3; No. 4 - Dimas, X PPLG 4. Panggilan berikutnya akan diumumkan melalui pengeras suara, jadi tetap tenang, duduk rapi, dan jangan lupa membawa kartu peserta masing-masing!']
+        ]
+      };
+      Object.keys(EXTRA_PARAS2).forEach((k) => EXTRA_PARAS2[k].forEach((ps, i) => QUESTION_SETS[k].rounds[i].paragraphs.push(...ps)));
       const DEFAULT_SETS = JSON.parse(JSON.stringify(QUESTION_SETS));
       const customSets = ls.get(LS.sets, {});
       Object.keys(customSets).forEach((k) => { QUESTION_SETS[k] = customSets[k]; });
-      let lastSub = null, lastCode = '', adminOk = false, pinFails = 0, pinLockUntil = 0, bankKey = 'KLOTER-01';
+      let lastSub = null, lastCode = '', adminOk = false, pinFails = 0, pinLockUntil = 0, bankKey = 'PAKET-01';
 
       const fmtDur = (s) => (s >= 60 && s % 60 === 0 ? `${s / 60} Menit` : `${s} Detik`);
       const encodeSub = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -3068,14 +3337,13 @@
       }
       $('token-pill-list').addEventListener('click', (e) => {
         const b = e.target.closest('[data-token]'); if (!b) return;
-        dom.inputToken.value = b.dataset.token; dom.lobbyError.classList.add('hidden');
+        showToast(copyText(b.dataset.token) ? `Token ${b.dataset.token} disalin.` : 'Gagal menyalin token.');
       });
       function applyCfgToLobby() {
-        $('token-helper').classList.toggle('hidden', !CFG.showTokens);
         $('anticheat-note').classList.toggle('hidden', !CFG.fullscreen);
         $('ttl-official').textContent = `3 × ${fmtDur(CFG.offRound)}`;
-        $('desc-official').textContent = `3 Ronde × ${fmtDur(CFG.offRound)}, jeda antar ronde maks. ${CFG.offBreak} detik`;
-        $('desc-sim').textContent = `3 Ronde × ${fmtDur(CFG.simRound)}, jeda antar ronde maks. ${CFG.simBreak} detik`;
+        $('desc-official').textContent = `3 Ronde × ${fmtDur(CFG.offRound)}${CFG.sessions ? ' (3 sesi/ronde)' : ''}, jeda antar ronde maks. ${CFG.offBreak} detik`;
+        $('desc-sim').textContent = `3 Ronde × ${fmtDur(CFG.simRound)}${CFG.sessions ? ' (3 sesi/ronde)' : ''}, jeda antar ronde maks. ${CFG.simBreak} detik`;
         showResumeBox();
       }
       renderTokenPills();
@@ -3093,7 +3361,7 @@
           localStorage.setItem(LS.prog, JSON.stringify({
             v: 1, savedAt: Date.now(), phase, name: state.participantName, cls: state.participantClass, token: state.token,
             qkey: state.questionSetKey, mode: state.mode, roundDur: state.roundDurationSec, breakDur: state.breakDurationSec,
-            idx: state.currentRoundIndex, remaining: state.roundTimerRemaining, started: state.roundStartedTyping,
+            idx: state.currentRoundIndex, remaining: state.roundTimerRemaining, started: state.roundStartedTyping, rsa: state.roundStartedAt || null,
             typed: state.typedText, tlen: state.targetText.length, cur: state.cur, results: state.roundResults,
             breakRem: state.breakRemaining, start: state.sessionStartTime.getTime(), tab: state.tabSwitchCount,
             fs: state.fsExitCount, vs: state.vsCount, resumes: state.resumeCount || 0, fxLog: fxRaceLog
@@ -3114,15 +3382,15 @@
 
       function resumeSession(pg) {
         state.participantName = pg.name; state.participantClass = pg.cls; state.token = pg.token;
-        state.questionSetKey = QUESTION_SETS[pg.qkey] ? pg.qkey : 'KLOTER-01';
+        state.questionSetKey = QUESTION_SETS[pg.qkey] ? pg.qkey : 'PAKET-01';
         state.mode = pg.mode; state.roundDurationSec = pg.roundDur; state.breakDurationSec = pg.breakDur;
-        state.roundResults = pg.results || []; state.sessionStartTime = new Date(pg.start); state.sessionEndTime = null;
+        state.roundResults = pg.results || []; state.roundStartedAt = pg.rsa || null; state.sessionStartTime = new Date(pg.start); state.sessionEndTime = null;
         state.resumeCount = (pg.resumes || 0) + 1; fxRaceLog = pg.fxLog || []; state.trial = false;
         dom.arenaAvatar.textContent = pg.name.split(' ').slice(0, 2).map((w) => (w[0] || '').toUpperCase()).join('') || 'ST';
         dom.arenaParticipantName.textContent = pg.name; dom.arenaParticipantClass.textContent = pg.cls;
         dom.arenaTokenLabel.textContent = pg.token; dom.sessionStartDisplay.textContent = formatTimeWIB(state.sessionStartTime);
         startGuard();
-        state.tabSwitchCount = pg.tab; state.fsExitCount = pg.fs; state.vsCount = pg.vs;
+        state.tabSwitchCount = pg.tab; state.fsExitCount = pg.fs; state.vsCount = (pg.vs || 0) + state.vsCount;
         refreshIntegrity();
         const away = CFG.resumeDeduct ? Math.max(0, Math.floor((Date.now() - pg.savedAt) / 1000)) : 0;
         state.currentRoundIndex = pg.idx;
@@ -3135,7 +3403,7 @@
           if (pg.started) { clearInterval(fxCdIv); fxCd.style.display = 'none'; state.cdActive = false; state.cdAuto = false; }
           while (state.targetText.length < pg.tlen) appendNextParagraph();
           if (pg.started) {
-            state.cur = pg.cur;
+            state.cur = pg.cur; updateSessTag();
             const rem = pg.remaining - away;
             state.roundTimerRemaining = Math.max(0, rem);
             dom.hudTimer.textContent = formatMMSS(state.roundTimerRemaining);
@@ -3322,9 +3590,9 @@
         const raw = prompt('Nama token baru (huruf, angka, tanda hubung):'); if (!raw) return;
         const k = raw.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
         if (!k || QUESTION_SETS[k]) { showToast('Nama token kosong atau sudah dipakai.'); return; }
-        const c = JSON.parse(JSON.stringify(DEFAULT_SETS['KLOTER-01'])); c.label = k;
+        const c = JSON.parse(JSON.stringify(DEFAULT_SETS['PAKET-01'])); c.label = k;
         customSets[k] = c; QUESTION_SETS[k] = c; ls.set(LS.sets, customSets);
-        bankKey = k; renderTokenPills(); renderBank(); showToast(`Token ${k} dibuat dari salinan KLOTER-01. Silakan ubah isinya.`);
+        bankKey = k; renderTokenPills(); renderBank(); showToast(`Token ${k} dibuat dari salinan PAKET-01. Silakan ubah isinya.`);
       });
 
 
@@ -3332,6 +3600,8 @@
       function renderRecap(summary) {
         const w = Number(summary.avgWpm), r = rankOf(w), next = r.idx < 5 ? CFG.ranks[r.idx + 1] : null;
         let html = `<div class="adm-card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div style="font-size:46px;line-height:1">${r.emoji}</div><div><div class="adm-lbl" style="margin:0">Rank Kamu</div><div style="font:800 24px 'Plus Jakarta Sans',sans-serif;color:${r.color}">${r.name}</div><div style="font-size:12px;color:var(--text-secondary)">${next !== null ? `Butuh ${Math.max(0, next - w).toFixed(1)} WPM lagi menuju ${RANKS[r.idx + 1].name}` : 'Rank tertinggi tercapai!'}</div></div></div>`;
+        const withS = state.roundResults.filter((x) => x.sessions && x.sessions.length);
+        if (withS.length) html += `<div class="adm-card" style="overflow-x:auto"><div class="adm-lbl">Kecepatan per Sesi (Net WPM)</div><table class="adm-table"><thead><tr><th>Ronde</th><th>Sesi 1</th><th>Sesi 2</th><th>Sesi 3</th></tr></thead><tbody>${withS.map((x) => `<tr><td>R${x.roundNumber} · ${stEsc(x.shortTag)}</td>${[0, 1, 2].map((i) => `<td style="${stMono}">${x.sessions[i] ?? '-'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
         if (fxRaceLog.length) html += `<div class="adm-card"><div class="adm-lbl">Balapan melawan Ghost</div><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${fxRaceLog.map(podiumHTML).join('')}</div></div>`;
         $('race-recap').innerHTML = html;
       }
@@ -3360,7 +3630,7 @@
         setupRound(Number($('try-round').value) - 1);
       });
       $('trial-exit').addEventListener('click', () => {
-        clearInterval(state.roundTimerInterval); clearInterval(state.breakTimer); clearInterval(fxCdIv);
+        clearInterval(state.roundTimerInterval); clearInterval(state.breakTimer); clearInterval(fxCdIv); clearInterval(state.restTimer); sessOv.style.display = 'none';
         fxCd.style.display = 'none'; state.cdActive = false; state.isArenaActive = false;
         dom.body.classList.remove('is-typing'); stopAlarm(); clearActiveSessionLock();
         openAdmin(); showTab('try');
@@ -3377,7 +3647,9 @@
           const chars = { a: [0.09, 0.02], e: [0.08, 0.02], ',': [0.02, 0.12], '"': [0.01, 0.2], '1': [0.01, 0.15], ' ': [0.14, 0.01] };
           Object.keys(chars).forEach((k) => { const keys = Math.round(t * chars[k][0]); chars[k] = { keys, errs: Math.round(keys * chars[k][1]) }; });
           return { roundNumber: sp.roundNumber, shortTag: sp.shortTag, title: sp.title, netWpm: Math.round(c / 5 / (D / 60)), grossWpm: Math.round(t / 5 / (D / 60)),
-            accuracy: Number(((c / t) * 100).toFixed(1)), correctChars: c, incorrectChars: t - c, totalTyped: t, samples, cat, chars, keys: t, keyErrors: t - c };
+            accuracy: Number(((c / t) * 100).toFixed(1)), correctChars: c, incorrectChars: t - c, totalTyped: t,
+            startedAt: Date.now() - 11 * 60000 + 20000 + i * (D + 30) * 1000, endedAt: Date.now() - 11 * 60000 + 20000 + i * (D + 30) * 1000 + D * 1000, samples, cat, chars, keys: t, keyErrors: t - c,
+            sessions: [0, 1, 2].map((k) => Math.round((samples[Math.round((D * (k + 1)) / 3)].c - samples[Math.round((D * k) / 3)].c) / 5 / (D / 3 / 60))) };
         });
       }
       $('try-result').addEventListener('click', () => {
@@ -3394,14 +3666,14 @@
       });
 
       /* --- Tab Pengaturan --- */
-      const NUM = { ghostWpm: [10, 300], offRound: [10, 1800], offBreak: [5, 300], simRound: [5, 600], simBreak: [2, 120], minAcc: [0, 100] };
+      const NUM = { sessionRest: [1, 60], ghostWpm: [10, 300], offRound: [10, 1800], offBreak: [5, 300], simRound: [5, 600], simBreak: [2, 120], minAcc: [0, 100] };
       function renderSettings() {
         Object.keys(NUM).forEach((k) => { $('set-' + k).value = CFG[k]; });
         $('set-ghostMode').value = CFG.ghostMode;
         $('set-ranks').value = CFG.ranks.join(', ');
         const pg = loadProgress();
         $('sess-info').textContent = pg ? `${pg.name} (${pg.cls}) · Token ${pg.token} · ${pg.phase === 'transition' ? 'jeda setelah' : 'sedang di'} Ronde ${pg.idx + 1}` : 'Tidak ada sesi tersimpan.';
-        ['fullscreen', 'showTokens', 'autoSave', 'countdown', 'resumeDeduct'].forEach((k) => { $('set-' + k).checked = !!CFG[k]; });
+        ['fullscreen', 'autoSave', 'countdown', 'resumeDeduct', 'sessions'].forEach((k) => { $('set-' + k).checked = !!CFG[k]; });
       }
       $('set-save').addEventListener('click', () => {
         const next = {};
@@ -3410,7 +3682,7 @@
           if (!Number.isFinite(v) || v < NUM[k][0] || v > NUM[k][1]) { showToast(`Nilai ${k} harus ${NUM[k][0]}–${NUM[k][1]}.`); return; }
           next[k] = Math.round(v);
         }
-        ['fullscreen', 'showTokens', 'autoSave', 'countdown', 'resumeDeduct'].forEach((k) => { next[k] = $('set-' + k).checked; });
+        ['fullscreen', 'autoSave', 'countdown', 'resumeDeduct', 'sessions'].forEach((k) => { next[k] = $('set-' + k).checked; });
         next.ghostMode = $('set-ghostMode').value;
         const rk = $('set-ranks').value.split(',').map((x) => Number(x.trim()));
         if (rk.length !== 6 || rk.some((x, i) => !Number.isFinite(x) || x < 0 || (i && x <= rk[i - 1]))) { showToast('Ambang rank: 6 angka naik, pisahkan koma (mis. 0, 20, 30, 40, 55, 70).'); return; }
