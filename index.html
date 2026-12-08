@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Typing Contest — SMK Telkom Purwokerto</title>
+  <meta name="theme-color" content="#ebe8f2" />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,12 +24,17 @@
           },
           colors: {
             telkom: {
-              50: '#fff1f2',
-              100: '#ffe4e6',
-              500: '#f43f5e',
-              600: '#e11d48',
-              700: '#be123c',
-              800: '#9f1239',
+              50: '#fdf0f4',
+              100: '#fbe1e9',
+              200: '#f6c9d6',
+              500: '#e8517a',
+              600: '#d63a66',
+              700: '#b92c55',
+              800: '#9a2347',
+            },
+            zinc: {
+              50: '#f5f4fa', 100: '#ecebf4', 200: '#dedbec', 300: '#c5c1d9', 400: '#9f9bb8',
+              500: '#7b7794', 600: '#5f5b79', 700: '#46425f', 800: '#322e4b', 900: '#262240', 950: '#1b1830'
             }
           }
         }
@@ -38,14 +44,14 @@
 
   <style>
     :root {
-      --bg-canvas: #F2F2EF;
-      --bg-card: #FBFBF9;
-      --border-subtle: #E2E2DE;
-      --text-primary: #18181B;
-      --text-secondary: #52525B;
-      --text-muted: #A1A1AA;
-      --accent: #E11D48;
-      --caret-color: #E11D48;
+      --bg-canvas: #ebe8f2;
+      --bg-card: rgba(255, 255, 255, 0.58);
+      --border-subtle: rgba(80, 70, 130, 0.15);
+      --text-primary: #262240;
+      --text-secondary: #6b6788;
+      --text-muted: #b3aec9;
+      --accent: #d63a66;
+      --caret-color: #d63a66;
     }
 
     html.dark {
@@ -60,7 +66,10 @@
     }
 
     body {
-      background-color: var(--bg-canvas);
+      background: radial-gradient(55% 45% at 10% 0%, rgba(167, 139, 250, 0.28), transparent 70%),
+                  radial-gradient(45% 40% at 94% 6%, rgba(251, 146, 170, 0.26), transparent 70%),
+                  var(--bg-canvas);
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -136,16 +145,24 @@
     }
 
 
-    /* Putih lembut (tema terang) agar tidak menyilaukan; tema gelap tidak terpengaruh */
-    html:not(.dark) .bg-white { background-color: var(--bg-card); }
-    html:not(.dark) .bg-white\/80 { background-color: rgba(242, 242, 239, 0.82); }
-    html:not(.dark) .bg-white\/75 { background-color: rgba(242, 242, 239, 0.78); }
-    html:not(.dark) .bg-zinc-50 { background-color: #F3F3F0; }
-    html:not(.dark) .bg-zinc-100 { background-color: #ECECE8; }
-
+    /* ===== Aurora Soft: terang lembut, panel kaca buram, tidak menyilaukan ===== */
+    html body .bg-white { background-color: var(--bg-card); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+    html body .bg-white\/80 { background-color: rgba(235, 232, 242, 0.72); }
+    html body .bg-white\/75 { background-color: rgba(235, 232, 242, 0.78); }
+    html body .bg-zinc-50 { background-color: rgba(120, 110, 180, 0.05); }
+    html body .bg-zinc-100 { background-color: rgba(120, 110, 180, 0.09); }
+    html body .rounded-2xl.bg-white { border-color: rgba(255, 255, 255, 0.78); box-shadow: 0 24px 60px -30px rgba(100, 80, 180, 0.3); }
+    html body .bg-telkom-600, html body .adm-btn.pri, html body .adm-tab.on { background-image: linear-gradient(135deg, #e8517a, #8b6cf0); border-color: transparent; }
+    html body #hud-timer { background-image: linear-gradient(90deg, #d63a66, #8b6cf0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    html body #hud-timer, html body #hud-wpm, html body #hud-accuracy, html body #res-avg-acc, html body #res-total-chars, html body #res-tab-switches, html body .st-kpi b { font-family: 'Space Grotesk', 'JetBrains Mono', sans-serif; font-variant-numeric: tabular-nums; }
+    html body .char.correct { color: var(--text-primary); }
+    html body .char.incorrect { color: #c9304f; background-color: rgba(214, 58, 102, 0.12); text-decoration-color: rgba(201, 48, 79, 0.55); }
+    html body #smooth-caret { box-shadow: 0 0 8px rgba(214, 58, 102, 0.5); }
+    html body #text-viewport { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+    html body .adm-card, html body .st-kpi, html body .st-tile { box-shadow: 0 16px 40px -28px rgba(100, 80, 180, 0.3); }
 
     /* ===== Statistik akhir ===== */
-    :root { --c1: #E11D48; --c2: #0284C7; --c3: #059669; --ok: #059669; --bad: #E11D48; }
+    :root { --c1: #d63a66; --c2: #6b7fe8; --c3: #3aa37a; --ok: #2f9e74; --bad: #c9304f; }
     html.dark { --c1: #FB7185; --c2: #38BDF8; --c3: #34D399; --ok: #34D399; --bad: #FB7185; }
     .st-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     .st-kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
@@ -198,13 +215,405 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #D4D4D8;
+      background: #cfcbe0;
       border-radius: 999px;
     }
     html.dark ::-webkit-scrollbar-thumb {
       background: #3F3F46;
     }
-  </style>
+
+    /* ===== Stematel visual upgrade: ilustrasi pendukung yang ringan ===== */
+    .visual-illustration { pointer-events:none; user-select:none; }
+    .lobby-visual {
+      position:relative; width:min(100%, 430px); margin:0 auto 1.25rem;
+      border:1px solid rgba(214,58,102,.13); border-radius:22px;
+      background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(250,228,236,.42) 58%,rgba(232,228,250,.52));
+      overflow:hidden; box-shadow:0 18px 45px -34px rgba(117,70,135,.45);
+    }
+    html.dark .lobby-visual { background:linear-gradient(135deg,rgba(39,25,34,.92),rgba(47,30,48,.78) 58%,rgba(26,31,49,.86)); border-color:rgba(251,113,133,.18); }
+    .lobby-visual svg { display:block; width:100%; height:auto; max-height:180px; }
+    .visual-caption { position:absolute; left:16px; bottom:12px; font-size:9px; letter-spacing:.16em; font-weight:800; color:#9b4964; }
+    html.dark .visual-caption { color:#fda4af; }
+    .visual-float { animation:visualFloat 4.5s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+    .visual-float.delay { animation-delay:-2.1s; }
+    @keyframes visualFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    .transition-visual { width:100%; max-width:280px; margin:-8px auto -4px; }
+    .transition-visual svg { width:100%; height:auto; display:block; }
+    .result-visual { width:116px; flex:0 0 116px; }
+    .result-visual svg { width:100%; height:auto; display:block; }
+    .admin-visual { display:flex; align-items:center; gap:12px; min-width:190px; }
+    .admin-visual svg { width:76px; height:58px; flex:0 0 auto; }
+    .arena-micro-visual { display:flex; align-items:center; justify-content:center; gap:5px; opacity:.78; margin:0 auto 4px; }
+    .arena-micro-visual span { width:8px; height:8px; border-radius:2px; background:linear-gradient(145deg,#fda4af,#d63a66); box-shadow:0 2px 5px rgba(214,58,102,.2); }
+    .arena-micro-visual span:nth-child(3n) { transform:translateY(-3px); }
+    @media (max-width:640px) {
+      .lobby-visual { margin-bottom:1rem; border-radius:17px; }
+      .lobby-visual svg { max-height:145px; }
+      .result-visual { width:82px; flex-basis:82px; }
+      .admin-visual svg { width:58px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .visual-float { animation:none; } }
+
+  
+    /* =========================================================
+       STEMATEL PREMIUM SYSTEM — visual-only refinement
+       Core interaction, timing, scoring and admin logic unchanged.
+    ========================================================== */
+    :root {
+      --bg-canvas: #f4f6fa;
+      --bg-card: #ffffff;
+      --border-subtle: #e4e8f0;
+      --text-primary: #111827;
+      --text-secondary: #647084;
+      --text-muted: #9aa4b4;
+      --accent: #e11d48;
+      --caret-color: #e11d48;
+      --ok: #16845d;
+      --bad: #be123c;
+      --c1: #e11d48;
+      --c2: #334e86;
+      --c3: #16845d;
+    }
+    html.dark {
+      --bg-canvas: #0b1220;
+      --bg-card: #111b2c;
+      --border-subtle: #263449;
+      --text-primary: #f3f6fb;
+      --text-secondary: #a7b3c5;
+      --text-muted: #64748b;
+      --accent: #fb456b;
+      --caret-color: #fb456b;
+      --ok: #34d399;
+      --bad: #fb7185;
+      --c1: #fb456b;
+      --c2: #8da9e8;
+      --c3: #34d399;
+    }
+    html body {
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(225,29,72,.075), transparent 42%),
+        var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    html.dark body {
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(225,29,72,.11), transparent 42%),
+        var(--bg-canvas);
+    }
+    html body .bg-white,
+    html body .bg-white\/80,
+    html body .bg-white\/75 {
+      background-color: var(--bg-card);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    html body .bg-zinc-50 { background-color: #f7f8fb; }
+    html body .bg-zinc-100 { background-color: #eef1f6; }
+    html.dark body .bg-zinc-50 { background-color: #131f31; }
+    html.dark body .bg-zinc-100 { background-color: #1b2a40; }
+
+    /* Brand header */
+    header.zen-dimmable {
+      background: rgba(255,255,255,.92) !important;
+      border-color: #e4e8f0 !important;
+      box-shadow: 0 1px 0 rgba(15,23,42,.025);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    html.dark header.zen-dimmable {
+      background: rgba(11,18,32,.92) !important;
+      border-color: #263449 !important;
+    }
+    header .w-9.h-9 {
+      background: #0f172a !important;
+      border-radius: 12px !important;
+      box-shadow: 0 5px 14px rgba(15,23,42,.16) !important;
+    }
+    header .w-9.h-9 svg { color: #fff; }
+    header .text-zinc-900 { letter-spacing: -.025em; }
+
+    /* Main layout / cards */
+    main { padding-top: 2.6rem !important; padding-bottom: 3.2rem !important; }
+    .rounded-2xl.bg-white,
+    #typing-box-wrapper,
+    #view-transition > .bg-white,
+    #view-lobby > .bg-white,
+    #view-arena .bg-white {
+      border-color: var(--border-subtle) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 14px 36px -28px rgba(15,23,42,.28),
+                  0 2px 8px rgba(15,23,42,.035) !important;
+    }
+    #view-lobby > .bg-white {
+      padding: clamp(20px, 4vw, 32px) !important;
+    }
+    .adm-card, .st-kpi, .st-tile {
+      border-color: var(--border-subtle) !important;
+      background: var(--bg-card) !important;
+      box-shadow: 0 8px 24px -22px rgba(15,23,42,.3) !important;
+    }
+    .lobby-visual {
+      max-width: 470px;
+      border: 1px solid rgba(15,23,42,.07);
+      border-radius: 20px;
+      background:
+        linear-gradient(115deg, rgba(15,23,42,.97), rgba(30,48,76,.96) 68%, rgba(225,29,72,.88)) !important;
+      box-shadow: 0 22px 44px -30px rgba(15,23,42,.52);
+    }
+    .lobby-visual svg { max-height: 172px; }
+    .visual-caption {
+      color: rgba(255,255,255,.72) !important;
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+    html.dark .lobby-visual {
+      background: linear-gradient(115deg,#111b2c,#1c2b43 68%,#5a2036) !important;
+      border-color: rgba(255,255,255,.09);
+    }
+
+    /* Lobby typography */
+    #view-lobby > .text-center { margin-bottom: 1.65rem !important; }
+    #view-lobby h1 {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.15rem, 5vw, 3.15rem) !important;
+      line-height: 1.08;
+      letter-spacing: -.055em !important;
+      color: #0f172a !important;
+    }
+    html.dark #view-lobby h1 { color: #f8fafc !important; }
+    #view-lobby > .text-center > div:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #be123c !important;
+      letter-spacing: .18em;
+      font-size: 10px;
+    }
+    #view-lobby > .text-center > div:first-child::before {
+      content: "";
+      width: 20px; height: 1px; background: currentColor;
+    }
+    #view-lobby > .text-center > div:first-child::after {
+      content: "";
+      width: 20px; height: 1px; background: currentColor;
+    }
+    #view-lobby > .text-center p.text-base {
+      color: #be123c !important;
+      font-style: normal !important;
+      font-size: 11px !important;
+      font-weight: 800 !important;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    #view-lobby > .text-center p.text-sm {
+      max-width: 590px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #647084 !important;
+      font-size: 13px !important;
+      line-height: 1.8 !important;
+    }
+    html.dark #view-lobby > .text-center p.text-sm { color: #a7b3c5 !important; }
+
+    /* Labels, fields and choice cards */
+    .adm-in,
+    #lobby-form input:not([type="radio"]),
+    #lobby-form select {
+      min-height: 48px;
+      border-radius: 12px !important;
+      border: 1px solid #dce2ec !important;
+      background: #f8fafc !important;
+      color: #111827 !important;
+      box-shadow: inset 0 1px 2px rgba(15,23,42,.025);
+    }
+    html.dark .adm-in,
+    html.dark #lobby-form input:not([type="radio"]),
+    html.dark #lobby-form select {
+      border-color: #314159 !important;
+      background: #0c1626 !important;
+      color: #f3f6fb !important;
+    }
+    #lobby-form input:focus,
+    #lobby-form select:focus,
+    .adm-in:focus {
+      outline: 3px solid rgba(225,29,72,.12) !important;
+      border-color: #e11d48 !important;
+      box-shadow: 0 0 0 1px #e11d48 !important;
+    }
+    #lobby-form label.block.text-xs {
+      color: #475569 !important;
+      font-size: 10px !important;
+      letter-spacing: .12em !important;
+    }
+    html.dark #lobby-form label.block.text-xs { color: #b7c3d4 !important; }
+    #lobby-form label.cursor-pointer {
+      border-radius: 14px !important;
+      border-color: #e1e6ef !important;
+      background: #f8fafc !important;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    #lobby-form label.cursor-pointer:has(:checked) {
+      border-color: #e11d48 !important;
+      background: #fff5f7 !important;
+      box-shadow: 0 0 0 3px rgba(225,29,72,.07);
+    }
+    html.dark #lobby-form label.cursor-pointer { background: #121f32 !important; border-color: #2b3a50 !important; }
+    html.dark #lobby-form label.cursor-pointer:has(:checked) { background: rgba(225,29,72,.1) !important; }
+    #lobby-form > .grid.grid-cols-3 > div {
+      border-color: #e4e8f0 !important;
+      background: #f8fafc !important;
+      border-radius: 13px !important;
+      padding: 13px !important;
+    }
+    html.dark #lobby-form > .grid.grid-cols-3 > div { background: #121f32 !important; border-color: #2b3a50 !important; }
+    #lobby-form > .grid.grid-cols-3 > div > div:first-child {
+      letter-spacing: .14em;
+      font-size: 9px !important;
+      color: #be123c !important;
+    }
+
+    /* Primary actions */
+    html body .bg-telkom-600,
+    html body button.bg-telkom-600,
+    html body .adm-btn.pri,
+    html body .adm-tab.on {
+      background: #e11d48 !important;
+      background-image: none !important;
+      border-color: #e11d48 !important;
+      box-shadow: 0 8px 18px -9px rgba(190,18,60,.55);
+    }
+    html body .bg-telkom-600:hover,
+    html body button.bg-telkom-600:hover,
+    html body .adm-btn.pri:hover {
+      background: #be123c !important;
+      border-color: #be123c !important;
+    }
+    #lobby-form button[type="submit"],
+    #btn-start-next-round {
+      min-height: 52px;
+      border-radius: 13px !important;
+      font-weight: 800 !important;
+      letter-spacing: -.01em;
+    }
+
+    /* Arena: clean competition dashboard */
+    #view-arena { gap: 16px !important; }
+    #view-arena > .grid.grid-cols-3 > div {
+      border-radius: 17px !important;
+      padding: 17px 19px !important;
+    }
+    #hud-timer {
+      background: none !important;
+      color: #e11d48 !important;
+      -webkit-text-fill-color: currentColor;
+      font-family: "Space Grotesk", monospace !important;
+      letter-spacing: -.045em;
+    }
+    #hud-wpm, #hud-accuracy {
+      font-family: "Space Grotesk", monospace !important;
+      letter-spacing: -.045em;
+    }
+    #typing-box-wrapper {
+      border-radius: 20px !important;
+      padding: clamp(20px, 4vw, 34px) !important;
+      box-shadow: 0 18px 42px -30px rgba(15,23,42,.32) !important;
+    }
+    #round-badge {
+      background: #0f172a !important;
+      color: #fff !important;
+      border-radius: 7px !important;
+      letter-spacing: .08em;
+      font-size: 10px !important;
+    }
+    #text-viewport {
+      background: #f8fafc;
+      border: 1px solid #edf0f5;
+      border-radius: 14px;
+      padding: 15px 17px;
+      line-height: 1.9;
+    }
+    html.dark #text-viewport { background: #0b1627; border-color: #263449; }
+    html body .char.correct { color: #16845d !important; }
+    html.dark body .char.correct { color: #34d399 !important; }
+    html body #smooth-caret { background: #e11d48; box-shadow: 0 0 0 3px rgba(225,29,72,.10); }
+    #integrity-badge { border-radius: 8px !important; }
+
+    /* Break and result views */
+    #view-transition > .bg-white {
+      border-radius: 22px !important;
+      padding: clamp(22px, 4vw, 36px) !important;
+    }
+    .transition-visual {
+      max-width: 220px;
+      padding: 10px;
+      border-radius: 18px;
+      background: #f8fafc;
+    }
+    html.dark .transition-visual { background: #0b1627; }
+    .st-h { letter-spacing: .12em !important; }
+    .st-kpi { border-radius: 15px !important; }
+    .st-kpi b { font-family: "Space Grotesk", monospace !important; }
+    .st-chip { border-radius: 8px !important; }
+
+    /* Admin surfaces */
+    .adm-card { border-radius: 15px !important; }
+    .adm-btn { border-radius: 10px !important; }
+    .adm-table th { letter-spacing: .1em; }
+    .adm-table td { color: var(--text-primary); }
+    #pin-modal .adm-card { box-shadow: 0 24px 70px rgba(2,6,23,.28) !important; }
+
+    /* Consistent focus and motion */
+    button, select, input, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(225,29,72,.25);
+      outline-offset: 2px;
+    }
+    @media (max-width: 640px) {
+      main { padding-top: 1.5rem !important; padding-bottom: 2rem !important; }
+      #view-lobby h1 { font-size: 2.25rem !important; }
+      #view-arena > .grid.grid-cols-3 > div { padding: 12px !important; }
+      #hud-timer, #hud-wpm, #hud-accuracy { font-size: 1.45rem !important; }
+      #text-viewport { padding: 12px; font-size: 17px !important; }
+      #view-lobby > .text-center p.text-sm { font-size: 12px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+  
+  /* Premium game challenge motion */
+  .challenge-strip{min-height:38px;padding:8px 12px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:linear-gradient(100deg,rgba(15,23,42,.035),rgba(225,29,72,.055));color:#475569;transition:background .3s,border-color .3s,transform .3s}
+  .challenge-pulse-dot{width:7px;height:7px;border-radius:50%;background:#94a3b8;box-shadow:0 0 0 0 rgba(225,29,72,0);transition:all .25s}
+  .challenge-combo{font:700 13px 'Space Grotesk',sans-serif;color:#be123c;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+  .challenge-strip.is-live .challenge-pulse-dot{background:#e11d48;animation:challengePulse 1.15s infinite}
+  .challenge-strip.is-live #challenge-status{color:#be123c}
+  .challenge-strip.combo-hot .challenge-combo{animation:comboPop .28s ease-out;color:#e11d48}
+  #typing-box-wrapper.final-sprint{border-color:rgba(225,29,72,.55)!important;box-shadow:0 0 0 3px rgba(225,29,72,.08),0 18px 50px rgba(190,18,60,.12)!important;animation:sprintGlow 1.4s ease-in-out infinite}
+  #typing-box-wrapper.final-sprint #challenge-strip{background:linear-gradient(100deg,rgba(225,29,72,.12),rgba(251,113,133,.08));border-color:rgba(225,29,72,.35)}
+  #typing-box-wrapper.final-sprint #challenge-status{color:#be123c}
+  #hud-timer.timer-urgent{color:#e11d48!important;animation:timerBeat .85s ease-in-out infinite}
+  @keyframes challengePulse{0%{box-shadow:0 0 0 0 rgba(225,29,72,.45)}70%{box-shadow:0 0 0 7px rgba(225,29,72,0)}100%{box-shadow:0 0 0 0 rgba(225,29,72,0)}}
+  @keyframes comboPop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+  @keyframes sprintGlow{0%,100%{box-shadow:0 0 0 3px rgba(225,29,72,.06),0 18px 42px rgba(190,18,60,.08)}50%{box-shadow:0 0 0 5px rgba(225,29,72,.12),0 18px 52px rgba(190,18,60,.16)}}
+  @keyframes timerBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  @media(prefers-reduced-motion:reduce){.challenge-strip,.challenge-pulse-dot,.challenge-combo,#typing-box-wrapper.final-sprint,#hud-timer.timer-urgent{animation:none!important;transition:none!important}}
+    /* Avatar murid bergerak seperti pelari kecil di lintasan. */
+    .stematel-runner { overflow: visible; filter: drop-shadow(0 2px 2px rgba(15,23,42,.16)); }
+    .st-run-body { transform-box: fill-box; transform-origin: 50% 80%; animation: stematel-bob .34s ease-in-out infinite alternate; }
+    .st-front-leg { transform-box: fill-box; transform-origin: 15% 15%; animation: stematel-leg .34s ease-in-out infinite alternate; }
+    .st-back-leg { transform-box: fill-box; transform-origin: 85% 15%; animation: stematel-leg .34s ease-in-out infinite alternate-reverse; }
+    .st-back-arm { transform-box: fill-box; transform-origin: 90% 20%; animation: stematel-arm .34s ease-in-out infinite alternate-reverse; }
+    .st-head { transform-box: fill-box; transform-origin: 50% 90%; animation: stematel-head .34s ease-in-out infinite alternate; }
+    @keyframes stematel-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-1.5px) rotate(2deg); } }
+    @keyframes stematel-leg { from { transform: rotate(-24deg); } to { transform: rotate(25deg); } }
+    @keyframes stematel-arm { from { transform: rotate(20deg); } to { transform: rotate(-28deg); } }
+    @keyframes stematel-head { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .st-run-body, .st-front-leg, .st-back-leg, .st-back-arm, .st-head { animation: none !important; }
+    }
+
+</style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-telkom-600 selection:text-white">
 
@@ -242,16 +651,7 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
         </button>
 
-        <button id="theme-toggle" type="button" aria-label="Ubah Tema Terang/Gelap" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-        </button>
+
       </div>
     </div>
   </header>
@@ -303,6 +703,34 @@
         <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
           Lengkapi identitas peserta dan masukkan <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Token Paket</strong> yang diumumkan panitia untuk memulai 3 ronde tantangan mengetik. Jeda antar ronde dibatasi waktu: tekan Mulai untuk langsung lanjut, atau ronde berikutnya otomatis dimulai saat jeda habis.
         </p>
+      </div>
+
+      <div class="lobby-visual visual-illustration" aria-hidden="true">
+        <svg viewBox="0 0 430 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="kbBody" x1="98" y1="75" x2="330" y2="151" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8dce8"/></linearGradient>
+            <linearGradient id="kbSide" x1="120" y1="122" x2="312" y2="166" gradientUnits="userSpaceOnUse"><stop stop-color="#d63a66"/><stop offset="1" stop-color="#8b6cf0"/></linearGradient>
+            <linearGradient id="keyTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7e4ef"/></linearGradient>
+          </defs>
+          <circle cx="215" cy="88" r="67" fill="#e8a6bb" opacity=".12"/>
+          <circle cx="215" cy="88" r="48" fill="#8b6cf0" opacity=".08"/>
+          <g class="visual-float"><rect x="67" y="27" width="37" height="37" rx="10" fill="#fff" opacity=".9"/><path d="M78 45h15M85.5 37.5v15" stroke="#d63a66" stroke-width="2.5" stroke-linecap="round"/></g>
+          <g class="visual-float delay"><rect x="332" y="38" width="34" height="34" rx="9" fill="#fff" opacity=".9"/><path d="M342 55h14" stroke="#8b6cf0" stroke-width="2.5" stroke-linecap="round"/><path d="M349 48v14" stroke="#8b6cf0" stroke-width="2.5" stroke-linecap="round"/></g>
+          <g transform="translate(85 54) rotate(-5 130 55)">
+            <path d="M24 28Q26 20 36 20H235Q245 20 249 29L270 103Q273 112 262 116L53 143Q43 145 39 135L18 41Q16 32 24 28Z" fill="url(#kbSide)"/>
+            <path d="M23 19Q26 10 36 10H235Q245 10 249 19L268 91Q271 100 261 103L53 130Q43 132 39 122L18 32Q16 23 23 19Z" fill="url(#kbBody)" stroke="#d8cbdc" stroke-width="1.5"/>
+            <g fill="url(#keyTop)" stroke="#d4c9d9" stroke-width="1">
+              <rect x="35" y="23" width="23" height="17" rx="4"/><rect x="64" y="23" width="23" height="17" rx="4"/><rect x="93" y="23" width="23" height="17" rx="4"/><rect x="122" y="23" width="23" height="17" rx="4"/><rect x="151" y="23" width="23" height="17" rx="4"/><rect x="180" y="23" width="23" height="17" rx="4"/><rect x="209" y="23" width="23" height="17" rx="4"/>
+              <rect x="40" y="47" width="23" height="17" rx="4"/><rect x="69" y="47" width="23" height="17" rx="4"/><rect x="98" y="47" width="23" height="17" rx="4"/><rect x="127" y="47" width="23" height="17" rx="4"/><rect x="156" y="47" width="23" height="17" rx="4"/><rect x="185" y="47" width="23" height="17" rx="4"/><rect x="214" y="47" width="23" height="17" rx="4"/>
+              <rect x="45" y="71" width="23" height="17" rx="4"/><rect x="74" y="71" width="23" height="17" rx="4"/><rect x="103" y="71" width="23" height="17" rx="4"/><rect x="132" y="71" width="63" height="17" rx="4"/><rect x="201" y="71" width="23" height="17" rx="4"/>
+            </g>
+            <g fill="#d63a66" opacity=".75"><circle cx="46" cy="31" r="2"/><circle cx="75" cy="55" r="2"/><circle cx="133" cy="31" r="2"/><circle cx="214" cy="79" r="2"/></g>
+            <path d="M111 113l34-4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+          </g>
+          <g class="visual-float"><circle cx="120" cy="28" r="12" fill="#f4c76b"/><path d="M116 28h8M120 24v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+          <g class="visual-float delay"><circle cx="310" cy="113" r="11" fill="#69b99a"/><path d="m305 113 3 3 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+        <span class="visual-caption">FOCUS · SPEED · ACCURACY</span>
       </div>
 
       <div class="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm p-6 sm:p-8">
@@ -536,6 +964,16 @@
 
       <!-- Main Typing Canvas Box -->
       <div id="typing-box-wrapper" class="relative bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm transition-all">
+        <div id="challenge-strip" class="challenge-strip mb-5 flex flex-wrap items-center justify-between gap-3" aria-live="polite">
+          <div class="flex items-center gap-2">
+            <span class="challenge-pulse-dot"></span>
+            <span id="challenge-status" class="text-[11px] font-bold uppercase tracking-[.16em]">Arena siap</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider opacity-65">Combo</span>
+            <strong id="challenge-combo" class="challenge-combo">0×</strong>
+          </div>
+        </div>
         <!-- Round Header Info -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-zinc-100 dark:border-zinc-800/80">
           <div class="flex items-center gap-2.5">
@@ -578,8 +1016,9 @@
           aria-label="Area pengetikan lomba"
         ></textarea>
 
+        <div class="arena-micro-visual visual-illustration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <!-- Bottom Hint Bar -->
-        <div class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+        <div class="mt-2 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
           <div class="flex items-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-telkom-600"></span>
             <span id="typing-instruction">Ketik karakter pertama untuk memulai hitung mundur ronde ini.</span>
@@ -596,6 +1035,20 @@
     ========================================================== -->
     <section id="view-transition" class="hidden w-full max-w-xl mx-auto">
       <div class="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm text-center space-y-6">
+
+        <div class="transition-visual visual-illustration" aria-hidden="true">
+          <svg viewBox="0 0 280 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="140" cy="117" rx="83" ry="9" fill="#8b6cf0" opacity=".12"/>
+            <path d="M91 17h98v16c0 29-19 49-49 49S91 62 91 33V17Z" fill="#f5c96b"/>
+            <path d="M104 27h72v8c0 20-14 34-36 34s-36-14-36-34v-8Z" fill="#fff1c9"/>
+            <path d="M91 25H70v9c0 21 14 34 35 34M189 25h21v9c0 21-14 34-35 34" stroke="#e7ad48" stroke-width="8" stroke-linecap="round"/>
+            <path d="M140 81v17m-27 0h54" stroke="#d63a66" stroke-width="8" stroke-linecap="round"/>
+            <path d="M113 105h54" stroke="#8b6cf0" stroke-width="8" stroke-linecap="round"/>
+            <path d="m140 3 4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4L140 3Z" fill="#f0b84d"/>
+            <circle cx="62" cy="92" r="7" fill="#d63a66" opacity=".7"/><circle cx="219" cy="84" r="5" fill="#8b6cf0" opacity=".7"/>
+            <path d="m54 49 5 5 10-12M213 37l4 4 8-9" stroke="#69b99a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mx-auto">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"/>
@@ -790,9 +1243,10 @@
 
       <!-- Statistik Performa (diagram) -->
       <div id="stats-card" class="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm p-6 sm:p-8 space-y-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-telkom-700 dark:text-telkom-500">Statistik Performa</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mt-1">Bagaimana permainan Anda?</h2>
+        <div class="flex items-center justify-between gap-4">
+          <div><span class="text-xs font-bold uppercase tracking-wider text-telkom-700 dark:text-telkom-500">Statistik Performa</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mt-1">Bagaimana permainan Anda?</h2></div>
+          <div class="result-visual visual-illustration" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="23" y="12" width="72" height="72" rx="10" fill="#f9e8ee" stroke="#e9b8c8"/><path d="M36 29h45M36 39h32M36 49h39" stroke="#d88aa4" stroke-width="4" stroke-linecap="round"/><circle cx="78" cy="68" r="15" fill="#f4c76b"/><path d="m78 58 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z" fill="#fff"/><path d="m34 81-5 14 13-6 10 6-2-18" fill="#d63a66"/><path d="m84 82 1 13 10-6 12 4-7-15" fill="#8b6cf0"/></svg></div>
           <div id="st-insights" class="flex flex-wrap gap-2 mt-3"></div>
         </div>
         <div id="st-kpis" class="st-kpis"></div>
@@ -810,7 +1264,7 @@
         </div>
       </div>
 
-      <!-- Action Buttons: Download PNG, Copy WhatsApp Recap, Restart -->
+      <!-- Action Buttons: Download PNG, Copy Kode Setoran, Restart -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- Download PNG -->
         <button
@@ -824,18 +1278,6 @@
           <span>Unduh Hasil (PNG)</span>
         </button>
 
-        <!-- Copy WhatsApp Recap -->
-        <button
-          id="btn-copy-wa"
-          type="button"
-          class="py-3.5 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 font-semibold text-sm transition flex items-center justify-center gap-2"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-          <span>Salin Rekap WhatsApp</span>
-        </button>
-
         <button id="btn-copy-code" type="button" class="py-3.5 px-5 rounded-xl border border-telkom-600 text-telkom-700 dark:text-telkom-500 hover:bg-telkom-50 dark:hover:bg-telkom-500/10 font-semibold text-sm transition flex items-center justify-center gap-2">
           <span>Salin Kode Setoran (untuk Panitia)</span>
         </button>
@@ -844,7 +1286,7 @@
         <button
           id="btn-new-session"
           type="button"
-          class="py-3.5 px-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 font-semibold text-sm transition flex items-center justify-center gap-2"
+          class="sm:col-span-2 py-3.5 px-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] hover:bg-zinc-50 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 font-semibold text-sm transition flex items-center justify-center gap-2"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
@@ -853,14 +1295,6 @@
         </button>
       </div>
 
-      <!-- Plain Text Preview Box for Easy Manual Copy if Needed -->
-      <div class="bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pratinjau Teks Rekap Panitia (WhatsApp)</span>
-          <span class="text-[11px] text-zinc-400">Siap tempel ke grup laporan</span>
-        </div>
-        <pre id="wa-preview-box" class="text-xs font-mono text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-900/80 p-3.5 rounded-xl border border-zinc-200/70 dark:border-zinc-800 overflow-x-auto whitespace-pre-wrap leading-relaxed"></pre>
-      </div>
     </section>
 
     <!-- =========================================================
@@ -868,7 +1302,7 @@
     ========================================================== -->
     <section id="view-admin" class="hidden w-full space-y-5">
       <div class="adm-card flex flex-wrap items-center justify-between gap-3">
-        <div><div class="text-xs font-bold tracking-[0.12em] text-telkom-700 dark:text-telkom-500">MODE ADMIN</div><h2 class="text-xl font-extrabold text-zinc-900 dark:text-white">Panel Superadmin</h2></div>
+        <div class="admin-visual visual-illustration" aria-hidden="true"><svg viewBox="0 0 90 66" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="7" width="64" height="46" rx="8" fill="#f7e7ed" stroke="#e5b6c5"/><rect x="12" y="15" width="48" height="29" rx="4" fill="#fff"/><path d="M19 36V30M29 36V24M39 36V28M49 36V20" stroke="#d63a66" stroke-width="5" stroke-linecap="round"/><circle cx="69" cy="43" r="15" fill="#f4c76b" stroke="#fff" stroke-width="3"/><path d="m69 33 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z" fill="#fff"/></svg><div><div class="text-xs font-bold tracking-[0.12em] text-telkom-700 dark:text-telkom-500">MODE ADMIN</div><h2 class="text-xl font-extrabold text-zinc-900 dark:text-white">Panel Superadmin</h2></div></div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-tab="rank" class="adm-btn adm-tab">Peringkat</button>
           <button type="button" data-tab="bank" class="adm-btn adm-tab">Bank Soal</button>
@@ -955,8 +1389,8 @@
             <label class="flex items-center gap-2"><input id="set-autoSave" type="checkbox" class="accent-rose-600" /> Simpan hasil otomatis di perangkat ini</label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="adm-lbl">Lawan balapan (ghost)</label><select id="set-ghostMode" class="adm-in"><option value="off">Nonaktif (tanpa lintasan)</option><option value="target">Target WPM tetap</option><option value="prev">Kecepatan ronde sebelumnya</option></select></div>
-            <div><label class="adm-lbl">Target WPM ghost</label><input id="set-ghostWpm" type="number" class="adm-in" /></div>
+            <div><label class="adm-lbl">Lawan balapan (avatar murid)</label><select id="set-ghostMode" class="adm-in"><option value="off">Nonaktif (tanpa lintasan)</option><option value="target">Target WPM tetap</option><option value="prev">Kecepatan ronde sebelumnya</option></select></div>
+            <div><label class="adm-lbl">Target WPM lawan</label><input id="set-ghostWpm" type="number" class="adm-in" /></div>
             <div><label class="adm-lbl">Jeda antar sesi (detik)</label><input id="set-sessionRest" type="number" class="adm-in" /></div>
             <div class="sm:col-span-2"><label class="adm-lbl">Ambang WPM rank: Warrior, Elite, Master, Grandmaster, Epic, Legend (6 angka naik)</label><input id="set-ranks" class="adm-in" /></div>
           </div>
@@ -1300,9 +1734,7 @@
         resTabSwitches: document.getElementById('res-tab-switches'),
         resRoundsTbody: document.getElementById('res-rounds-tbody'),
         resDateStamp: document.getElementById('res-date-stamp'),
-        waPreviewBox: document.getElementById('wa-preview-box'),
         btnDownloadPng: document.getElementById('btn-download-png'),
-        btnCopyWa: document.getElementById('btn-copy-wa'),
         btnNewSession: document.getElementById('btn-new-session'),
         exportCanvas: document.getElementById('export-canvas')
       };
@@ -1401,15 +1833,9 @@
       updateHeaderClock();
       setInterval(updateHeaderClock, 1000);
 
-      dom.themeToggle.addEventListener('click', () => {
-        dom.html.classList.toggle('dark');
-        const isDark = dom.html.classList.contains('dark');
-        localStorage.setItem('stematel-typing-theme', isDark ? 'dark' : 'light');
-      });
-
-      if (localStorage.getItem('stematel-typing-theme') === 'dark') {
-        dom.html.classList.add('dark');
-      }
+      /* Tema: hanya terang (Aurora Soft). Sisa preferensi gelap lama dibersihkan. */
+      dom.html.classList.remove('dark');
+      try { localStorage.removeItem('stematel-typing-theme'); } catch (e) {}
 
       /* ---------------------------------------------------------
          6. ANTI-CHEAT: TAB SWITCH / WINDOW BLUR & CLIPBOARD LOCK
@@ -1900,6 +2326,7 @@
         fxReset();
         dom.hudAccuracy.textContent = '100%';
         dom.typingInstruction.textContent = 'Ketik karakter pertama untuk memulai hitung mundur ronde ini.';
+        resetChallengeEffects();
 
         // Populate initial 2 paragraphs
         dom.textStream.innerHTML = '';
@@ -1931,6 +2358,8 @@
         state.roundStartedTyping = true;
         if (!state.roundStartedAt) state.roundStartedAt = Date.now();
         fxStartBar();
+        challengeStrip.classList.add('is-live');
+        challengeStatus.textContent = 'Ritme terjaga';
         dom.body.classList.add('is-typing');
         dom.smoothCaret.classList.add('typing-active');
         dom.typingInstruction.textContent = 'Ronde sedang berjalan — fokus pada kecepatan & ketepatan karakter!';
@@ -1941,6 +2370,11 @@
       function roundTick() {
           state.roundTimerRemaining -= 1;
           dom.hudTimer.textContent = formatMMSS(state.roundTimerRemaining);
+          if (state.roundTimerRemaining <= 15 && state.roundTimerRemaining > 0) {
+            typingBoxWrapper.classList.add('final-sprint');
+            dom.hudTimer.classList.add('timer-urgent');
+            challengeStatus.textContent = 'FINAL SPRINT — 15 DETIK TERAKHIR';
+          }
           fxTick();
           fxRaceUpdate();
           saveProgress();
@@ -2062,6 +2496,8 @@
         dom.hiddenInput.disabled = true;
         dom.body.classList.remove('is-typing');
         dom.smoothCaret.classList.remove('typing-active');
+        typingBoxWrapper.classList.remove('final-sprint');
+        dom.hudTimer.classList.remove('timer-urgent');
 
         const roundSpec = QUESTION_SETS[state.questionSetKey].rounds[state.currentRoundIndex];
         const finalMetrics = calculateLiveMetrics();
@@ -2154,7 +2590,7 @@
       dom.btnStartNextRound.addEventListener('click', () => startNextRound(false));
 
       /* ---------------------------------------------------------
-         10. FINAL RESULT CERTIFICATE, WHATSAPP RECAP & PNG EXPORT
+         10. FINAL RESULT CERTIFICATE & PNG EXPORT
       ---------------------------------------------------------- */
       function computeOverallSummary() {
         const rounds = state.roundResults;
@@ -2187,39 +2623,6 @@
         };
       }
 
-      function buildWhatsAppRecapText(summary) {
-        const r1 = state.roundResults[0] || { netWpm: 0, accuracy: 0 };
-        const r2 = state.roundResults[1] || { netWpm: 0, accuracy: 0 };
-        const r3 = state.roundResults[2] || { netWpm: 0, accuracy: 0 };
-
-        return [
-          `*HASIL TYPING CONTEST - SMK TELKOM PURWOKERTO*`,
-          `Tanggal       : ${summary.dateStr}`,
-          `Nama Peserta  : ${state.participantName}`,
-          `Kelas         : ${state.participantClass}`,
-          `Token Paket   : ${state.token}`,
-          `----------------------------------------`,
-          `Waktu Pengerjaan:`,
-          `• Jam Mulai   : ${summary.startTimeStr}`,
-          `• Jam Selesai : ${summary.endTimeStr}`,
-          `• Durasi Total: ${summary.durationStr}`,
-          `----------------------------------------`,
-          `Rincian Performa (3 Ronde):`,
-          `• Ronde 1 (ID)    : ${r1.netWpm} WPM (Akurasi ${r1.accuracy}%)`,
-          `• Ronde 2 (EN)    : ${r2.netWpm} WPM (Akurasi ${r2.accuracy}%)`,
-          `• Ronde 3 (RHYTHM): ${r3.netWpm} WPM (Akurasi ${r3.accuracy}%)`,
-          `----------------------------------------`,
-          `*SKOR AKHIR (RATA-RATA) : ${summary.avgWpm} Net WPM*`,
-          `*RATA-RATA AKURASI      : ${summary.avgAcc}%*`,
-          `Dilanjutkan Setelah Refresh : ${state.resumeCount || 0} kali`,
-          `Rank                    : ${rankOf(Number(summary.avgWpm)).name}`,
-          `Total Karakter Ketik    : ${summary.totalChars} karakter`,
-          `Pindah Tab (Anti-Cheat) : ${state.tabSwitchCount} kali`,
-          `Keluar Layar Penuh      : ${state.fsExitCount} kali`,
-          `Akses Source/DevTools   : ${state.vsCount} kali`,
-          `Kode Validasi Hasil     : *${summary.hash}*`
-        ].join('\n');
-      }
 
       /* ---------------------------------------------------------
          STATISTIK AKHIR: diagram SVG/HTML murni (tanpa library)
@@ -2437,10 +2840,6 @@
           dom.resRoundsTbody.appendChild(tr);
         });
 
-        // Populate WhatsApp Preview Box
-        const waText = buildWhatsAppRecapText(summary);
-        dom.waPreviewBox.textContent = waText;
-
         try { renderStats(summary); } catch (err) { console.error('Statistik gagal dirender:', err); }
         try { renderRecap(summary); } catch (err) { console.error('Rekap rank gagal dirender:', err); }
 
@@ -2476,10 +2875,10 @@
           accent: '#F43F5E', accentText: '#FDA4AF', accentSoft: '#2A1219', accentBorder: '#4C1D2B',
           ok: '#34D399', warn: '#FBBF24', stripA: '#9F1239', stripB: '#E11D48', stripC: '#FB7185'
         } : {
-          canvas: '#F2F2EF', card: '#FBFBF9', inset: '#F1F1EE', border: '#E2E2DE',
-          text: '#18181B', text2: '#52525B', muted: '#71717A',
-          accent: '#E11D48', accentText: '#BE123C', accentSoft: '#FFF1F2', accentBorder: '#FECDD3',
-          ok: '#059669', warn: '#D97706', stripA: '#9F1239', stripB: '#E11D48', stripC: '#F43F5E'
+          canvas: '#ebe8f2', card: '#f7f5fb', inset: '#eeecf5', border: '#dedbec',
+          text: '#262240', text2: '#5f5b79', muted: '#7b7794',
+          accent: '#d63a66', accentText: '#b92c55', accentSoft: '#fdf0f4', accentBorder: '#f6c9d6',
+          ok: '#2f9e74', warn: '#d97706', stripA: '#9a2347', stripB: '#d63a66', stripC: '#8b6cf0'
         };
       }
 
@@ -2740,6 +3139,7 @@
         // ── Rincian per ronde ──
         y += heroH + 36;
         T('RINCIAN PER RONDE', innerX, y, `700 12px ${SANS}`, P.muted);
+        if (CFG.sessions) T('Durasi ronde sudah termasuk jeda antar sesi', innerR, y, `500 11px ${SANS}`, P.muted, 'right');
         y += 16;
 
         const rows = state.roundResults;
@@ -2828,8 +3228,8 @@
         T('KODE VALIDASI HASIL', innerX + 28, y + 36, `700 11px ${SANS}`, P.muted);
         T(summary.hash, innerX + 28, y + 80, `800 30px ${MONO}`, P.text);
         T(`Dilanjutkan setelah refresh: ${state.resumeCount || 0}x`, innerR - 28, y + 42, `700 12.5px ${SANS}`, P.text2, 'right');
-        T('Kode yang sama tercantum pada', innerR - 28, y + 68, `500 12.5px ${SANS}`, P.muted, 'right');
-        T('rekap WhatsApp peserta.', innerR - 28, y + 87, `500 12.5px ${SANS}`, P.muted, 'right');
+        T('Kode ini dipakai panitia untuk', innerR - 28, y + 68, `500 12.5px ${SANS}`, P.muted, 'right');
+        T('memverifikasi keaslian hasil.', innerR - 28, y + 87, `500 12.5px ${SANS}`, P.muted, 'right');
 
         // ── Footer ──
         const nowD = new Date();
@@ -2866,29 +3266,6 @@
       dom.btnDownloadPng.addEventListener('click', generateAndDownloadPNG);
 
       /* ---------------------------------------------------------
-         12. COPY WHATSAPP RECAP (CLIPBOARD WITH FALLBACK)
-      ---------------------------------------------------------- */
-      dom.btnCopyWa.addEventListener('click', () => {
-        const textToCopy = dom.waPreviewBox.textContent;
-        const tempTextarea = document.createElement('textarea');
-        tempTextarea.value = textToCopy;
-        tempTextarea.style.position = 'fixed';
-        tempTextarea.style.left = '-9999px';
-        document.body.appendChild(tempTextarea);
-        tempTextarea.select();
-
-        try {
-          document.execCommand('copy');
-          showToast('Rekap hasil format WhatsApp berhasil disalin!');
-        } catch (err) {
-          showToast('Gagal menyalin otomatis. Silakan salin manual dari kotak pratinjau.');
-        } finally {
-          document.body.removeChild(tempTextarea);
-        }
-      });
-
-
-      /* ---------------------------------------------------------
          EFEK ANIMASI PENGETIKAN (dimatikan bila perangkat meminta reduced motion)
       ---------------------------------------------------------- */
       const FX_ON = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2913,9 +3290,9 @@
         fxBar.style.opacity = '1';
         if (fxRaceOn) fxGhostAnim = fxGhost.animate([{ left: '0%', transform: 'translateX(0%)' }, { left: '100%', transform: 'translateX(-100%)' }], { duration: state.roundDurationSec * 1000, easing: 'linear', fill: 'forwards' });
         if (FX_ON) fxBarAnim = fxBar.animate([
-          { transform: 'scaleX(1)', backgroundColor: '#10b981', offset: 0 },
+          { transform: 'scaleX(1)', backgroundColor: '#3aa37a', offset: 0 },
           { transform: 'scaleX(0.4)', backgroundColor: '#f59e0b', offset: 0.6 },
-          { transform: 'scaleX(0)', backgroundColor: '#e11d48', offset: 1 }
+          { transform: 'scaleX(0)', backgroundColor: '#d63a66', offset: 1 }
         ], { duration: state.roundDurationSec * 1000, easing: 'linear', fill: 'forwards' });
       }
       function fxTick() {
@@ -2928,7 +3305,7 @@
         const x = c.left - w.left, y = c.top - w.top + c.height / 2;
         for (let i = 0; i < 12; i++) {
           const d = document.createElement('i');
-          const col = ['#E11D48', '#F59E0B', '#10B981', '#38BDF8'][i % 4];
+          const col = ['#d63a66', '#8b6cf0', '#f59e0b', '#3aa37a'][i % 4];
           d.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:6px;height:6px;border-radius:50%;background:${col};pointer-events:none;z-index:14`;
           fxWrap.appendChild(d);
           const a = (Math.PI * 2 * i) / 12, r = 34 + Math.random() * 30;
@@ -2937,7 +3314,7 @@
       }
       const STREAKS = [[25, 'Double Streak', '🔥'], [50, 'Triple Streak', '⚡'], [75, 'Mega Streak', '💥'], [100, 'Ultra Streak', '🌟'], [150, 'Monster Streak', '👹'], [200, 'LEGENDARY!', '👑']];
       const fxBanner = document.createElement('div');
-      fxBanner.style.cssText = 'position:absolute;left:0;right:0;top:64px;text-align:center;font:900 28px "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,#F59E0B,#E11D48);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;opacity:0;z-index:16';
+      fxBanner.style.cssText = 'position:absolute;left:0;right:0;top:64px;text-align:center;font:900 28px "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,#8b6cf0,#d63a66);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;opacity:0;z-index:16';
       fxWrap.appendChild(fxBanner);
       function fxMilestone() {
         let tier = 0;
@@ -2989,15 +3366,30 @@
         <path d="M9 10 C9 6.4 14.5 4.6 20.5 4.6 C25.5 4.6 29.6 8 32 10 C29.6 12 25.5 15.4 20.5 15.4 C14.5 15.4 9 13.6 9 10 Z" fill="#F8FAFC" stroke="#64748B" stroke-width="1.2" stroke-linejoin="round"/>
         <path d="M26 5.7 C28.6 6.6 30.4 8.4 32 10 C30.4 11.6 28.6 13.4 26 14.3 C27.6 12.4 27.6 7.6 26 5.7 Z" fill="#EF4444"/>
         <circle cx="19.5" cy="10" r="2.6" fill="#38BDF8" stroke="#64748B" stroke-width="1.1"/></svg>`;
-      const ICO_GHOST = (w = 22, inline = false) => `<svg viewBox="0 0 24 26" width="${w}" height="${Math.round(w * 26 / 24)}" style="${inline ? 'display:inline-block;vertical-align:-3px' : 'display:block'}" aria-hidden="true"><path d="M4 24 V11 A8 8 0 0 1 20 11 V24 L17.33 21.6 L14.67 24 L12 21.6 L9.33 24 L6.67 21.6 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="11" r="1.8" fill="#1E293B"/><circle cx="15" cy="11" r="1.8" fill="#1E293B"/><ellipse cx="12" cy="15.6" rx="1.5" ry="1.9" fill="#1E293B"/></svg>`;
+      /* Avatar lawan: murid Stematel berseragam, dengan gerak lari saat balapan. */
+      const ICO_STUDENT = (w = 30, inline = false) => `<svg class="stematel-runner" viewBox="0 0 38 42" width="${w}" height="${Math.round(w * 42 / 38)}" style="${inline ? 'display:inline-block;vertical-align:-5px' : 'display:block'};overflow:visible" aria-label="Murid SMK Telkom Purwokerto" role="img">
+        <g class="st-run-body">
+          <g class="st-back-arm"><path d="M15 19 Q9 20 7 26 L3 28" fill="none" stroke="#F0B98E" stroke-width="3.4" stroke-linecap="round"/><path d="M3 28 L1.8 26.5" stroke="#F0B98E" stroke-width="2.5" stroke-linecap="round"/></g>
+          <path d="M14 16 L24 16 L27 27 L12 27 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width=".8"/>
+          <path d="M18 17 L20 17 L21 24 L19 26 L17.5 24 Z" fill="#E11D48"/>
+          <path d="M13 18 L16 18 L15 24 L12 23 Z M23 18 L26 19 L28 24 L25 25 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width=".7"/>
+          <path d="M13 21 L9 25" stroke="#F0B98E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M26 22 L30 19" stroke="#F0B98E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M12 26 L26 26 L25 30 L13 30 Z" fill="#334155"/>
+          <g class="st-back-leg"><path d="M15 29 L12 35 L7 38" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/><path d="M7 38 L3 38" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/></g>
+          <g class="st-front-leg"><path d="M22 29 L25 34 L31 35" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/><path d="M31 35 L35 35" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/></g>
+          <path d="M15 19 L17 20 L16 22 L14 21 Z" fill="#E11D48"/>
+          <g class="st-head"><circle cx="19" cy="10" r="6.2" fill="#F0B98E"/><path d="M13 10 Q12 3 19 3 Q25 3 25 9 L23 8 L21 6 L17 8 L14 8 Z" fill="#1E293B"/><path d="M14 12 Q19 15 24 12" fill="none" stroke="#C08457" stroke-width=".7" stroke-linecap="round"/></g>
+        </g>
+      </svg>`;
 
-      /* --- Lintasan balapan melawan ghost + hitung mundur 3-2-1-GO --- */
+      /* --- Lintasan balapan melawan avatar murid + hitung mundur 3-2-1-GO --- */
       const fxTrack = document.createElement('div');
       fxTrack.style.cssText = 'display:none;margin:-6px 0 16px';
       fxTrack.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;font:700 11px 'JetBrains Mono',monospace;color:var(--text-secondary);margin-bottom:6px"><span id="race-label"></span><span id="race-status"></span></div>
         <div style="position:relative;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-canvas);padding:4px 34px 4px 10px">
           <div style="position:relative;height:28px;border-bottom:2px dashed var(--border-subtle)"><span id="race-me" style="position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;transition:left .25s linear,transform .25s linear"><span id="race-me-i" style="display:inline-block">${ICO_ROCKET(false)}</span></span></div>
-          <div style="position:relative;height:28px"><span id="race-ghost" style="position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;opacity:.8">${ICO_GHOST(22)}</span></div>
+          <div style="position:relative;height:28px"><span id="race-ghost" style="position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;opacity:.8">${ICO_STUDENT(22)}</span></div>
           <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px">🏁</span>
         </div>`;
       dom.textViewport.parentNode.insertBefore(fxTrack, dom.textViewport);
@@ -3024,7 +3416,7 @@
         const wpm = Math.max(10, prev ? last.netWpm : CFG.ghostWpm);
         fxGhostWpm = wpm;
         fxGhostTotal = (wpm * 5 * state.roundDurationSec) / 60;
-        fxLabel.innerHTML = prev ? `${ICO_GHOST(13, true)} Ghost · kecepatan Ronde ${last.roundNumber} (${wpm} WPM)` : `${ICO_GHOST(13, true)} Ghost · ${wpm} WPM`;
+        fxLabel.innerHTML = prev ? `${ICO_STUDENT(13, true)} Murid Stematel · kecepatan Ronde ${last.roundNumber} (${wpm} WPM)` : `${ICO_STUDENT(13, true)} Murid Stematel · ${wpm} WPM`;
         fxStatus.textContent = 'Siap balapan!'; fxStatus.style.color = 'var(--text-secondary)';
       }
       function fxRaceUpdate() {
@@ -3063,8 +3455,8 @@
       }
       function podiumHTML(e) {
         const col = (label, sub, win) => `<div style="flex:1;text-align:center"><div style="font-size:22px">${win ? '🥇' : '🥈'}</div><div style="font-weight:800;font-size:13px;color:var(--text-primary)">${label}</div><div style="font:600 11px 'JetBrains Mono',monospace;color:var(--text-secondary)">${sub}</div><div style="margin:6px auto 0;max-width:90px;height:${win ? 56 : 34}px;border-radius:10px 10px 0 0;background:${win ? 'var(--accent)' : 'var(--border-subtle)'}"></div></div>`;
-        const me = col('Kamu', `${e.me} WPM`, e.win), gh = col(`${ICO_GHOST(15, true)} Ghost`, `${e.gh} WPM`, !e.win);
-        return `<div style="border:1px solid var(--border-subtle);border-radius:16px;padding:14px 16px;background:var(--bg-canvas);text-align:left"><div class="adm-lbl" style="margin-bottom:8px">Balapan Ronde ${e.round}: ${e.win ? 'kamu menang!' : 'ghost menang kali ini'}</div><div style="display:flex;align-items:flex-end;gap:12px">${e.win ? me + gh : gh + me}</div></div>`;
+        const me = col('Kamu', `${e.me} WPM`, e.win), gh = col(`${ICO_STUDENT(15, true)} Murid Stematel`, `${e.gh} WPM`, !e.win);
+        return `<div style="border:1px solid var(--border-subtle);border-radius:16px;padding:14px 16px;background:var(--bg-canvas);text-align:left"><div class="adm-lbl" style="margin-bottom:8px">Balapan Ronde ${e.round}: ${e.win ? 'kamu menang!' : 'Murid Stematel unggul kali ini'}</div><div style="display:flex;align-items:flex-end;gap:12px">${e.win ? me + gh : gh + me}</div></div>`;
       }
       function fxRaceResult(correct, netWpm) {
         const box = document.getElementById('trans-podium');
@@ -3192,9 +3584,9 @@
         get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
         set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { showToast('Penyimpanan peramban ditolak/penuh.'); return false; } }
       };
-      // Migrasi data lama: token KLOTER-xx / PAKET-xx diganti PAKET-xx pada data tersimpan di peramban
+      // Migrasi data lama: token KLOTER-xx / GELOMBANG-xx diganti PAKET-xx pada data tersimpan di peramban
       ['sets', 'res', 'prog'].forEach((k) => {
-        try { const raw = localStorage.getItem(LS[k]); if (raw && /KLOTER-|PAKET-/.test(raw)) localStorage.setItem(LS[k], raw.replace(/KLOTER-|PAKET-/g, 'PAKET-')); } catch (e) { /* abaikan */ }
+        try { const raw = localStorage.getItem(LS[k]); if (raw && /KLOTER-|GELOMBANG-/.test(raw)) localStorage.setItem(LS[k], raw.replace(/KLOTER-|GELOMBANG-/g, 'PAKET-')); } catch (e) { /* abaikan */ }
       });
       const CFG = Object.assign({}, CFG_DEF, ls.get(LS.cfg, {}));
       /* Paragraf tambahan agar naskah cukup panjang untuk pengetik cepat */
@@ -3602,7 +3994,7 @@
         let html = `<div class="adm-card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div style="font-size:46px;line-height:1">${r.emoji}</div><div><div class="adm-lbl" style="margin:0">Rank Kamu</div><div style="font:800 24px 'Plus Jakarta Sans',sans-serif;color:${r.color}">${r.name}</div><div style="font-size:12px;color:var(--text-secondary)">${next !== null ? `Butuh ${Math.max(0, next - w).toFixed(1)} WPM lagi menuju ${RANKS[r.idx + 1].name}` : 'Rank tertinggi tercapai!'}</div></div></div>`;
         const withS = state.roundResults.filter((x) => x.sessions && x.sessions.length);
         if (withS.length) html += `<div class="adm-card" style="overflow-x:auto"><div class="adm-lbl">Kecepatan per Sesi (Net WPM)</div><table class="adm-table"><thead><tr><th>Ronde</th><th>Sesi 1</th><th>Sesi 2</th><th>Sesi 3</th></tr></thead><tbody>${withS.map((x) => `<tr><td>R${x.roundNumber} · ${stEsc(x.shortTag)}</td>${[0, 1, 2].map((i) => `<td style="${stMono}">${x.sessions[i] ?? '-'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-        if (fxRaceLog.length) html += `<div class="adm-card"><div class="adm-lbl">Balapan melawan Ghost</div><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${fxRaceLog.map(podiumHTML).join('')}</div></div>`;
+        if (fxRaceLog.length) html += `<div class="adm-card"><div class="adm-lbl">Balapan melawan Murid Stematel</div><div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${fxRaceLog.map(podiumHTML).join('')}</div></div>`;
         $('race-recap').innerHTML = html;
       }
       /* --- Tab Uji Coba (superadmin) --- */
@@ -3708,7 +4100,43 @@
         switchView('lobby');
         dom.inputName.focus();
       });
+
+      // Dynamic challenge feedback: combo streak + final sprint in the last 15 seconds.
+      const challengeStrip = document.getElementById('challenge-strip');
+      const challengeStatus = document.getElementById('challenge-status');
+      const challengeCombo = document.getElementById('challenge-combo');
+      const typingBoxWrapper = document.getElementById('typing-box-wrapper');
+      let challengeComboCount = 0;
+      let challengePreviousValue = '';
+      function resetChallengeEffects() {
+        challengeComboCount = 0; challengePreviousValue = '';
+        challengeCombo.textContent = '0×';
+        challengeStrip.classList.remove('is-live','combo-hot');
+        typingBoxWrapper.classList.remove('final-sprint');
+        dom.hudTimer.classList.remove('timer-urgent');
+        challengeStatus.textContent = 'Arena siap';
+      }
+      dom.hiddenInput.addEventListener('input', () => {
+        if (!state.isArenaActive || state.cdActive || state.resting) return;
+        const currentValue = dom.hiddenInput.value;
+        if (currentValue.length > challengePreviousValue.length) {
+          for (let i = challengePreviousValue.length; i < currentValue.length; i++) {
+            if (currentValue[i] === state.targetText[i]) challengeComboCount++;
+            else challengeComboCount = 0;
+          }
+          challengeStrip.classList.add('is-live');
+          challengeStrip.classList.remove('combo-hot');
+          void challengeStrip.offsetWidth;
+          challengeStrip.classList.add('combo-hot');
+          challengeCombo.textContent = challengeComboCount + '×';
+          challengeStatus.textContent = challengeComboCount >= 20 ? 'Combo luar biasa!' : challengeComboCount >= 10 ? 'On fire — pertahankan!' : 'Ritme terjaga';
+        } else if (currentValue.length < challengePreviousValue.length) {
+          challengeComboCount = 0; challengeCombo.textContent = '0×';
+          challengeStatus.textContent = 'Bangun combo kembali';
+        }
+        challengePreviousValue = currentValue;
+      });
     })();
-  </script>
+</script>
 </body>
 </html>
